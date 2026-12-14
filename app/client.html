@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempahan Paid Review · Tourism Batu Pahat</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Tourism Batu Pahat premium: merah logo, marun senja, krim batu, emas harga. Layout: kad kategori bergambar → kad pakej → helaian tempahan. */
+  --red:#F1220F; --maroon:#7E1209; --ink:#1E1A1B; --stone:#F7F3EE; --paper:#FFFFFF; --gold:#F5C518;
+  --muted:#6F6663; --line:#E8E0D8; --ok:#1F8A4C; --okbg:#E4F4EA; --bad:#C0261A; --badbg:#FDE6E3;
+  --display:"Anton","Impact","Arial Narrow",sans-serif; --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stone);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+body.lock{overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.hidden{display:none !important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* Header */
+.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.top img{height:44px;width:auto}
+.brand b{display:block;font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.4px;text-transform:uppercase;line-height:1}
+.brand span{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.3px}
+.lang{margin-left:auto;display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.lang button{border:0;background:none;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;cursor:pointer;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+/* Hero */
+.hero{background:linear-gradient(120deg,var(--maroon),var(--red) 70%);color:#fff;position:relative;overflow:hidden}
+.hero svg.waves{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:40px;opacity:.18}
+.hero .wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:end;padding-top:24px;padding-bottom:40px;position:relative}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;opacity:.85}
+.hero h1{font-family:var(--display);font-weight:400;font-size:clamp(30px,5vw,44px);line-height:1.02;text-transform:uppercase;margin:6px 0 8px}
+.hero p{margin:0;max-width:52ch;font-weight:500;opacity:.95;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 12px}
+.stats b{display:block;font-family:var(--display);font-weight:400;font-size:24px;line-height:1}
+.stats span{font-size:11.5px;font-weight:600;opacity:.9}
+
+main{padding:22px 0 30px}
+.sechead{display:flex;align-items:baseline;gap:12px;margin:0 0 12px;flex-wrap:wrap}
+.sechead h2{font-family:var(--display);font-weight:400;font-size:26px;text-transform:uppercase;letter-spacing:.3px}
+.sechead .stepno{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--red);color:#fff;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none;align-self:center}
+.sechead p{margin:0;color:var(--muted);font-size:13.5px;flex-basis:100%}
+
+/* Kekuatan akaun */
+.accstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+.acccard{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;position:relative;overflow:hidden}
+.acccard .av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:13px;grid-row:span 2}
+.acccard .nm{font-weight:800;font-size:14px;line-height:1.2}
+.acccard .nm small{display:block;font-weight:600;color:var(--muted);font-size:11.5px}
+.acccard .big{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;margin-top:6px}
+.acccard .big b{font-family:var(--display);font-weight:400;font-size:30px;line-height:1}
+.acccard .big span{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px}
+.acccard .tg{grid-column:1/-1;font-size:12px;color:var(--muted);line-height:1.35}
+.acccard .abar{grid-column:1/-1;height:6px;border-radius:99px;background:var(--stone);overflow:hidden;margin-top:4px}
+.acccard .abar i,.acc .abar i{display:block;height:100%;border-radius:99px}
+.acccard.top::after{content:attr(data-top);position:absolute;right:10px;top:10px;background:var(--gold);color:var(--ink);font-size:9.5px;font-weight:800;border-radius:5px;padding:1px 6px;text-transform:uppercase}
+.pkg .reachbox{align-self:stretch;width:100%;box-sizing:border-box;background:var(--stone);border-radius:14px;padding:10px 9px;display:flex;flex-direction:column;gap:8px}
+.pkg .rtop{display:flex;align-items:baseline;gap:2px 8px;min-width:0;flex-wrap:wrap}
+.pkg .rtop .rl{min-width:0}
+.pkg .rtop .rn{font-family:var(--display);font-size:30px;line-height:1;color:var(--ink)}
+.pkg .rtop .rl{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;line-height:1.25}
+.pkg .acc{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:3px 5px;align-items:center}
+.pkg .acc>i{width:20px;height:20px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9.5px;font-weight:800;color:#fff;grid-row:span 2}
+.pkg .acc .an{font-size:11.5px;letter-spacing:-.1px;font-weight:800;line-height:1.15;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkg .acc>i{grid-row:auto!important}
+.pkg.best .art .kind{display:none}
+.pkg .acc .an small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkg .acc .af{font-size:12px;font-weight:800;text-align:right}
+.pkg .acc .abar{grid-column:2/-1;height:4px;border-radius:99px;background:#E6DCD3;overflow:hidden}
+.pkg .dl{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:-4px}
+@media (max-width:760px){.accstrip{grid-template-columns:1fr;gap:8px}.acccard{grid-template-columns:auto 1fr auto;padding:10px 12px}.acccard .av{grid-row:auto;width:36px;height:36px}.acccard .big{grid-column:auto;margin:0;flex-direction:column;align-items:flex-end;gap:0}.acccard .big b{font-size:24px}.acccard .tg{display:none}.acccard.top::after{display:none}}
+.acchead{font-size:12px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin:0 0 8px}
+/* Kad kategori bergambar */
+.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.cat{position:relative;border:0;padding:0;border-radius:20px;overflow:hidden;cursor:pointer;text-align:left;background:var(--ink);color:#fff;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;box-shadow:0 10px 30px rgba(30,26,27,.12);transition:transform .2s,box-shadow .2s}
+.cat:hover{transform:translateY(-3px);box-shadow:0 16px 36px rgba(30,26,27,.18)}
+.cat .pic{position:absolute;inset:0}
+.cat .pic svg,.cat .pic img{width:100%;height:100%;display:block;object-fit:cover}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,26,27,0) 18%,rgba(30,26,27,.55) 50%,rgba(30,26,27,.92) 100%)}
+.cat .txt{text-shadow:0 1px 6px rgba(0,0,0,.45)}
+.cat .txt{position:relative;z-index:1;padding:18px 20px}
+.cat .tag{display:inline-block;background:var(--gold);color:var(--ink);font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;border-radius:6px;padding:2px 8px}
+.cat h3{font-family:var(--display);font-weight:400;font-size:40px;line-height:1;margin:8px 0 4px;letter-spacing:.5px}
+.cat .sub{font-size:13.5px;opacity:.92}
+.cat .go{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-weight:800;font-size:13.5px;background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px}
+.cat[aria-pressed="true"]{box-shadow:0 0 0 4px var(--red),0 16px 36px rgba(241,34,15,.25)}
+.cat[aria-pressed="true"] .go{background:var(--red);color:#fff}
+
+/* Kad pakej */
+.pkgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(188px,1fr));gap:14px;align-items:stretch}
+.pkg{border:1px solid var(--line);border-radius:20px;background:var(--paper);overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column;position:relative;transition:transform .18s,box-shadow .18s,border-color .18s;box-shadow:0 4px 16px rgba(30,26,27,.06)}
+.pkg:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(30,26,27,.14);border-color:#D9CEC5}
+.pkg.best{border:2px solid var(--red);box-shadow:0 14px 34px rgba(241,34,15,.18)}
+.pkg .art{height:128px;position:relative;display:block}
+.pkg .art svg{display:block;width:100%;height:100%}
+.pkg .art .letter{position:absolute;left:16px;bottom:8px;font-family:var(--display);font-size:56px;color:#fff;line-height:1;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.pkg .art .kind{position:absolute;left:18px;top:14px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;color:#fff;opacity:.9;text-transform:uppercase}
+.pkg .ribbon{position:absolute;right:12px;top:12px;background:var(--gold);color:var(--ink);font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 10px;text-transform:uppercase;letter-spacing:.4px;box-shadow:0 4px 10px rgba(0,0,0,.18);z-index:1}
+.pkg .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pkg .pricerow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.pkg .price{font-size:28px;font-weight:800;line-height:1;letter-spacing:-.5px}
+.pkg .depnote{font-size:11px;font-weight:700;color:var(--ok);background:var(--okbg);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.pkg .reach{background:var(--stone);border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.pkg .reach .rn{font-family:var(--display);font-size:24px;line-height:1;color:var(--ink)}
+.pkg .reach .rl{font-size:10.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;line-height:1.2}
+.pkg .avs{display:flex;margin-left:auto}
+.pkg .avs i:first-child{margin-left:0}
+.pkg .avs i{width:28px;height:28px;border-radius:50%;border:2px solid var(--stone);display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:10px;font-weight:800;color:#fff;margin-left:-7px}
+.pkg .plats{display:flex;flex-wrap:wrap;gap:5px}
+.pkg .plats span{font-size:11.5px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:2px 9px 2px 7px;display:inline-flex;align-items:center;gap:5px}
+.pkg .plats span b{width:8px;height:8px;border-radius:50%;display:inline-block}
+.pkg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;font-size:13.5px;font-weight:600}
+.pkg li{display:flex;gap:9px;align-items:center}
+.pkg li .ic{width:26px;height:26px;border-radius:8px;background:#FFF1EE;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pkg .note{font-size:11.5px;color:var(--muted);font-style:italic;margin-top:-4px}
+.pkg .cta{white-space:nowrap;margin-top:auto;display:flex;align-items:center;justify-content:center;gap:6px;background:var(--ink);color:#fff;border-radius:12px;padding:11px;font-weight:800;font-size:14px;transition:background .15s}
+.pkg.best .cta,.pkg:hover .cta{background:var(--red)}
+.pkgempty{background:var(--paper);border:1.5px dashed #D9CEC5;border-radius:18px;padding:22px;text-align:center;color:var(--muted);font-size:14px}
+
+/* Cara ia berfungsi */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+.how>div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.how .hn{width:32px;height:32px;border-radius:10px;background:var(--ink);color:var(--gold);font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;font-size:14px}
+.how b{display:block;font-size:13.5px;line-height:1.25}
+.how span{font-size:12px;color:var(--muted);line-height:1.35;display:block;margin-top:2px}
+
+/* Helaian tempahan */
+.sheet{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(30,26,27,.55);padding:20px}
+.sheet.on{display:flex}
+.sheetbox{background:var(--paper);width:100%;max-width:760px;max-height:calc(100vh - 40px);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 70px rgba(0,0,0,.3)}
+.sheethead{position:relative;height:150px;flex:none}
+.sheethead .bg{position:absolute;inset:0}
+.sheethead .bg svg,.sheethead .bg img{width:100%;height:100%;display:block;object-fit:cover}
+.sheethead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,26,27,.05),rgba(30,26,27,.75))}
+.sheethead .ht{position:absolute;left:20px;right:70px;bottom:14px;z-index:1;color:#fff}
+.sheethead .ht small{font-size:11.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;opacity:.9}
+.sheethead .ht h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.05;text-transform:uppercase}
+.sheethead .ht .pr{display:inline-block;background:var(--gold);color:var(--ink);font-weight:800;border-radius:8px;padding:1px 9px;margin-left:8px;font-family:var(--body);font-size:16px;vertical-align:middle}
+.xbtn{position:absolute;top:12px;right:12px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.incl{display:flex;flex-wrap:wrap;gap:6px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--stone)}
+.incl span{font-size:12px;font-weight:700;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.stepper{display:flex;border-bottom:1px solid var(--line);flex:none}
+.stepper button{flex:1;border:0;background:none;padding:12px 8px;font-weight:700;font-size:13px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;border-bottom:3px solid transparent;white-space:nowrap}
+.stepper button b{width:22px;height:22px;border-radius:50%;background:var(--stone);display:inline-flex;align-items:center;justify-content:center;font-size:12px;flex:none}
+.stepper button[aria-current="step"]{color:var(--ink);border-bottom-color:var(--red)}
+.stepper button[aria-current="step"] b{background:var(--red);color:#fff}
+.stepper button.done b{background:var(--ink);color:#fff}
+.stepper button[disabled]{cursor:not-allowed;opacity:.55}
+.sheetbody{overflow-y:auto;flex:1;-webkit-overflow-scrolling:touch}
+.pane{padding:18px 20px}
+.pane .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.sheetfoot{flex:none;display:flex;align-items:center;gap:10px;padding:12px 20px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--paper)}
+.sheetfoot .sum{flex:1;min-width:0;font-size:12.5px;line-height:1.3;color:var(--muted)}
+.sheetfoot .sum b{display:block;font-size:17px;color:var(--ink)}
+.sheetfoot .sum span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1.5px solid var(--ink);background:var(--paper);border-radius:12px;padding:10px 18px;font-weight:800;font-size:14px;cursor:pointer;min-height:44px;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+.btn.primary:hover{background:#D41C0B}
+.btn.ghost{border-color:var(--line)}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.small{min-height:34px;padding:6px 12px;font-size:13px}
+.alert{background:var(--badbg);color:#7A1810;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:12px 20px 0;font-weight:600}
+
+/* Kalendar */
+.calwrap{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.calhead b{font-weight:800;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .dow{font-size:11px;font-weight:800;color:var(--muted);text-align:center;padding:4px 0;text-transform:uppercase}
+.day{aspect-ratio:1/1;border:1.5px solid transparent;border-radius:10px;background:var(--stone);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-weight:700;font-size:14px;cursor:pointer;padding:0;min-width:0}
+.day .dots{display:flex;gap:2px}
+.day .dots i{width:5px;height:5px;border-radius:50%;background:var(--ok)}
+.day .dots i.x{background:#D4CBC4}
+.day.full{background:var(--badbg);color:#B9A9A5;cursor:not-allowed;text-decoration:line-through}
+.day.off{background:none;color:#CFC6C0;cursor:not-allowed}
+.day.blank{visibility:hidden}
+.day[aria-pressed="true"]{border-color:var(--red);background:var(--paper)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.slots{display:flex;flex-direction:column;gap:8px}
+.slot{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper);cursor:pointer;text-align:left}
+.slot b{font-size:14px}
+.slot span{font-size:12.5px;color:var(--muted)}
+.slot[aria-pressed="true"]{border-color:var(--red);background:#FFF5F3}
+.slot[disabled]{opacity:.45;cursor:not-allowed;background:var(--stone)}
+.slot em{font-style:normal;font-size:11.5px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--okbg);color:var(--ok)}
+.slot[disabled] em{background:var(--badbg);color:var(--bad)}
+.empty{color:var(--muted);font-size:13.5px;background:var(--stone);border-radius:12px;padding:14px}
+
+/* Borang */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;font-weight:800;color:var(--muted);letter-spacing:.3px}
+.field input,.field select,.field textarea{border:1.5px solid var(--line);border-radius:11px;padding:10px 12px;background:var(--paper);width:100%}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(241,34,15,.12)}
+.field .err{font-size:12px;color:var(--bad);font-weight:700}
+
+/* Bayaran */
+.billing{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.billing div{background:var(--stone);border-radius:12px;padding:10px 12px}
+.billing span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.billing b{font-size:18px}
+.billing .dep{background:var(--ink);color:#fff}
+.billing .dep span{color:#D8CFCB}
+.billing .dep b{color:var(--gold)}
+.paygrid{display:grid;grid-template-columns:1fr;gap:12px}
+.paybox{border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.paybox h3{font-size:14px;font-weight:800;margin-bottom:8px}
+.acct{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px;margin:0}
+.acct dt{color:var(--muted)}
+.acct dd{margin:0;font-weight:700}
+.qr{width:100%;max-width:180px;border-radius:10px;border:1px solid var(--line);display:block}
+.upload{border:1.5px dashed #CDBFB6;border-radius:12px;padding:14px;text-align:center;cursor:pointer;background:var(--stone);font-size:13.5px;display:block;margin-top:12px}
+.upload input{display:none}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;margin-top:12px}
+.check input{width:18px;height:18px;margin-top:2px;accent-color:var(--red);flex:none}
+.linkbtn{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;padding:0;text-decoration:underline}
+
+/* Selesai */
+.donebox{text-align:center;padding:26px 18px}
+.donebox .tick{width:64px;height:64px;border-radius:50%;background:var(--okbg);display:inline-flex;align-items:center;justify-content:center;margin-bottom:10px}
+.donebox h2{font-family:var(--display);font-weight:400;font-size:28px;text-transform:uppercase}
+.code{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-weight:800;background:var(--stone);border-radius:10px;padding:6px 12px;margin:10px 0;font-size:16px;letter-spacing:.5px}
+.donebox .acts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+
+/* Video + T&C */
+.section{margin-top:28px}
+.section h2{font-family:var(--display);font-weight:400;font-size:22px;text-transform:uppercase;letter-spacing:.3px;margin-bottom:10px;display:flex;align-items:center;gap:10px}
+.section h2 a{margin-left:auto;font-family:var(--body);font-size:13px;font-weight:800;color:var(--red);text-transform:none;letter-spacing:0;text-decoration:none}
+.vids{display:grid;grid-auto-flow:column;grid-auto-columns:168px;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x mandatory}
+.vid{scroll-snap-align:start;aspect-ratio:9/14;border-radius:14px;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;color:#fff;text-decoration:none;background:var(--ink)}
+.vid svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.vid .play{position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center}
+.vid b,.vid span{position:relative}
+.vid b{font-size:13.5px;line-height:1.25}
+.vid span{font-size:11.5px;opacity:.85}
+.vids .embed{min-width:300px}
+details.tnc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0 16px}
+details.tnc summary{cursor:pointer;padding:14px 0;font-weight:800;list-style:none;display:flex;justify-content:space-between}
+details.tnc summary::after{content:"+";font-size:20px;line-height:1;color:var(--red)}
+details.tnc[open] summary::after{content:"–"}
+details.tnc ol{margin:0 0 16px;padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:6px}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:24px 16px 30px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;font-size:13.5px;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+.overlay{position:fixed;inset:0;background:rgba(30,26,27,.55);z-index:60;display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.on{display:flex}
+.overlay .card{background:var(--paper);border-radius:18px;max-width:620px;width:100%;max-height:85vh;overflow:auto;padding:18px}
+
+/* Maklum balas peringatan */
+.rspmode .hero,.rspmode main{display:none}
+.rsp{padding:26px 0 40px}
+.rspcard{background:var(--paper);border-radius:22px;max-width:780px;margin:0 auto;padding:22px;box-shadow:0 10px 30px rgba(30,26,27,.08);border:1px solid var(--line)}
+.rspcard h1{font-family:var(--display);font-weight:400;font-size:clamp(26px,5vw,36px);text-transform:uppercase;line-height:1.05;margin:6px 0 8px}
+.rspcard .eyebrow{color:var(--red)}
+.rspcard p{margin:0 0 12px;color:var(--muted);font-size:14.5px}
+.rspcard .alert{margin:12px 0 0}
+.rspact{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+#rspCalHost{margin:14px 0}
+/* v3.2 penambahbaikan */
+.herocta{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn.light{background:#fff;color:var(--red);border-color:#fff}
+.btn.light:hover{background:#FFF1EE}
+.btn.ghostw{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.btn.ghostw:hover{background:rgba(255,255,255,.12)}
+.trust{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;opacity:.92;margin-top:10px}
+.stats span small{display:block;font-weight:600;opacity:.8;font-size:10.5px}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:inline-flex;align-items:center;gap:8px;background:#1F8A4C;color:#fff;border-radius:999px;padding:12px 16px;font-weight:800;font-size:13.5px;text-decoration:none;box-shadow:0 10px 24px rgba(31,138,76,.35)}
+.fab svg{flex:none}
+body.lock .fab{display:none}
+.faq{display:flex;flex-direction:column;gap:8px}
+.faq details{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:0 16px}
+.faq summary{cursor:pointer;padding:13px 0;font-weight:800;font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::after{content:"+";color:var(--red);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+.recap{display:grid;grid-template-columns:minmax(0,36%) 1fr;gap:6px 14px;text-align:left;background:var(--stone);border-radius:14px;padding:14px 16px;margin:14px auto 0;max-width:420px;font-size:13.5px}
+.recap dt{color:var(--muted);font-weight:700}
+.recap dd{margin:0;font-weight:700}
+.nexts{text-align:left;max-width:420px;margin:16px auto 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13.5px}
+.nexts li{display:flex;gap:10px;align-items:flex-start}
+.nexts b{width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;flex:none}
+.sheet.later .incl{display:none}
+@media (max-width:880px){
+  .how{grid-template-columns:1fr 1fr}
+  .hero .wrap{grid-template-columns:1fr;padding-bottom:36px;padding-top:18px;gap:14px}
+  .calwrap,.paygrid{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .cats{grid-template-columns:1fr 1fr;gap:10px}
+  .cat{min-height:158px;border-radius:16px}
+  .cat h3{font-size:26px;margin:6px 0 2px}
+  .cat .sub{display:none}
+  .cat .txt{padding:12px}
+  .cat .tag{font-size:9.5px;padding:2px 6px}
+  .cat .go{padding:5px 10px;font-size:12px;margin-top:6px}
+  .accstrip{grid-template-columns:repeat(3,1fr)!important;gap:6px!important}
+  .acccard{grid-template-columns:1fr!important;justify-items:center;text-align:center;padding:10px 6px!important;gap:2px!important}
+  .acccard .av{width:32px!important;height:32px!important;font-size:11px;grid-row:auto}
+  .acccard .nm{font-size:12px}.acccard .nm small{display:none}
+  .acccard .big{flex-direction:column!important;align-items:center!important;margin:2px 0 0!important}
+  .acccard .big b{font-size:20px!important}.acccard .big span{font-size:9px}
+  .sheethead{height:96px!important}
+  .sheethead .ht h2{font-size:24px}
+  .fab span{display:none}.fab{padding:13px}
+  .herocta .btn{flex:1}
+  .sheet{padding:0;align-items:stretch}
+  .sheetbox{max-width:none;max-height:none;height:100%;border-radius:0}
+  .sheethead{height:128px}
+  .form{grid-template-columns:1fr}
+  .billing b{font-size:15px}
+  .stepper button span{display:none}
+  .stepper button[aria-current="step"] span{display:inline}
+  .hero p{display:none}
+  .stats b{font-size:20px}
+  .stats div{padding:8px 10px}
+  .pkgs{grid-template-columns:1fr;gap:14px}
+  .pkg{display:grid;grid-template-columns:104px 1fr}
+  .pkg .art{height:auto;min-height:100%}
+  .pkg .art .letter{font-size:46px;left:12px}
+  .pkg .art .kind{left:12px;top:12px;font-size:9.5px}
+  .pkg .ribbon{right:auto;left:8px;top:auto;bottom:-1px;border-radius:8px 8px 0 0;font-size:9px;padding:3px 7px}
+  .pkg .body{padding:12px 14px 14px;gap:10px}
+  .pkg .price{font-size:24px}
+  .pkg .reach{padding:8px 10px}
+  .pkg .reach .rn{font-size:22px}
+  .pkg ul{font-size:13px}
+  .pkg li .ic{width:24px;height:24px}
+  .how{grid-template-columns:1fr 1fr;gap:8px}
+  .how>div{padding:10px;gap:8px}
+  .how .hn{width:26px;height:26px;font-size:12px;border-radius:8px}
+  .how b{font-size:12.5px}
+  .how span{font-size:11px}
+  .brand b{font-size:17px}
+  .brand span{display:none}
+  .cat .sub{font-size:12.5px}
+}
+@media (max-width:360px){.pkg{grid-template-columns:84px 1fr}.pkg .depnote{display:none}}
+@media (prefers-reduced-motion:reduce){.pkg,.cat,.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <img src="data:image/png;base64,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" alt="Tourism Batu Pahat">
+    <div class="brand"><b>Tourism Batu Pahat</b><span data-i="tagline">Rasa · Kenal · Cinta Batu Pahat</span></div>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button type="button" data-lang="ms" aria-pressed="true">BM</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow" data-i="eyebrow">Paid Review · Tourism Batu Pahat</div>
+      <h1 data-i="h1">Tempah ulasan bisnes anda</h1>
+      <p data-i="heroP">Pasukan kami akan hadir, merasai dan merakam bisnes anda, kemudian memperkenalkannya kepada peneroka Batu Pahat melalui TikTok, Instagram, Facebook dan Threads.</p>
+      <div class="herocta"><a class="btn light" href="#cats" id="heroGo" data-i="heroGo">Lihat pakej & harga</a><a class="btn ghostw" id="heroWa" href="#" target="_blank" rel="noopener" data-i="heroWa">Tanya di WhatsApp</a></div>
+      <div class="trust"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="trust">Persatuan pelancongan rasmi daerah Batu Pahat</span></div>
+    </div>
+    <div class="stats">
+      <div><b>22.4K</b><span>Tourism BP<small data-i="followers">pengikut</small></span></div>
+      <div><b>26.6K</b><span>Yok Mangan<small data-i="followers">pengikut</small></span></div>
+      <div><b>131.9K</b><span>Boss Q<small data-i="followers">pengikut</small></span></div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 20 C150 4 300 36 450 20 S750 4 900 20 S1100 36 1200 20 V40 H0Z" fill="#fff"/></svg>
+</section>
+
+<main class="wrap">
+  <div class="how" aria-label="Cara tempahan">
+    <div><span class="hn">1</span><div><b data-i="h1t">Pilih pakej</b><span data-i="h1d">FnB atau Service, ikut bisnes anda</span></div></div>
+    <div><span class="hn">2</span><div><b data-i="h2t">Pilih tarikh & slot</b><span data-i="h2d">Kalendar menunjukkan slot yang masih kosong</span></div></div>
+    <div><span class="hn">3</span><div><b data-i="h3t">Bayar deposit RM50</b><span data-i="h3d">Invois PDF terus boleh dimuat turun</span></div></div>
+    <div><span class="hn">4</span><div><b data-i="h4t">Kami sahkan & rakam</b><span data-i="h4d">Pengesahan melalui WhatsApp, video disiarkan dalam 7 hari bekerja</span></div></div>
+  </div>
+  <div class="sechead"><span class="stepno">1</span><h2 data-i="catH">Pilih kategori bisnes</h2><p data-i="catP">Tekan kategori yang paling sesuai dengan bisnes anda.</p></div>
+  <div class="cats" id="cats">
+    <button type="button" class="cat" data-cat="FnB" aria-pressed="false">
+      <span class="pic" id="picFnB"></span>
+      <span class="txt"><span class="tag" id="cntFnB">5 pakej</span><h3>FnB</h3><span class="sub" data-i="fnbSub">Kafe · Restoran · Gerai makanan · Kedai pastri</span><br><span class="go"><span data-i="seePkg">Lihat pakej</span> <span aria-hidden="true">→</span></span></span>
+    </button>
+    <button type="button" class="cat" data-cat="Service" aria-pressed="false">
+      <span class="pic" id="picService"></span>
+      <span class="txt"><span class="tag" id="cntService">4 pakej</span><h3>Service</h3><span class="sub" data-i="svcSub">Klinik · Kedai & butik · Perkhidmatan · Tempat menarik</span><br><span class="go"><span data-i="seePkg">Lihat pakej</span> <span aria-hidden="true">→</span></span></span>
+    </button>
+  </div>
+
+  <div id="pkgSec">
+    <div class="sechead"><span class="stepno">2</span><h2 id="pkgH" data-i="pkgH">Pilih pakej</h2><p id="pkgP" data-i="pkgP">Tekan pakej untuk memilih tarikh dan membuat tempahan.</p></div>
+    <div class="acchead" data-i="accH">Akaun yang akan mempromosi bisnes anda</div>
+    <div class="accstrip" id="accStrip"></div>
+    <div class="pkgs" id="pkgs"></div>
+  </div>
+
+  <section class="section" aria-labelledby="vidH" id="vidSec">
+    <h2 id="vidH"><span data-i="vidH">Video pilihan TourismBP</span><a href="https://www.tiktok.com/@tourismbp" target="_blank" rel="noopener" data-i="vidAll">Lihat semua di TikTok →</a></h2>
+    <div class="vids" id="vids"></div>
+  </section>
+
+  <section class="section">
+    <h2 data-i="faqH">Soalan lazim</h2>
+    <div class="faq" id="faq"></div>
+  </section>
+  <section class="section">
+    <details class="tnc"><summary data-i="tncH">Terma & Syarat Paid Review bersama TourismBP</summary><ol id="tncList"></ol></details>
+  </section>
+</main>
+
+<section class="rsp hidden" id="rsp"><div class="wrap"><div class="rspcard">
+  <div id="rspForm">
+    <div class="eyebrow">Paid Review · Tourism Batu Pahat</div>
+    <h1 id="rspH"></h1>
+    <p id="rspP"></p>
+    <div class="code" id="rspKod"></div>
+    <div id="rspCalHost"></div>
+    <div class="field hidden" id="rspNotaF"><label for="rspNota" data-i="rspNota">Sebab / catatan (pilihan)</label><textarea id="rspNota" rows="2"></textarea></div>
+    <div class="alert hidden" id="rspAlert"></div>
+    <div class="rspact"><button type="button" class="btn primary" id="rspBtn"></button></div>
+  </div>
+  <div class="donebox hidden" id="rspDone">
+    <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+    <h2 id="rspDoneH"></h2>
+    <p id="rspDoneP" style="max-width:52ch;margin:6px auto 0;color:var(--muted)"></p>
+    <div class="acts"><a class="btn" id="rspWa" href="#" target="_blank" rel="noopener" data-i="waBtn">Hubungi kami di WhatsApp</a></div>
+  </div>
+</div></div></section>
+
+<footer>
+  <div>Tourism Batu Pahat · 18A, Jalan Flora Utama, Taman Flora Utama, 83000 Batu Pahat</div>
+  <div>tourismbp24@gmail.com · 019-790 0371</div>
+</footer>
+
+<!-- HELAIAN TEMPAHAN -->
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="sheetbox">
+    <div class="sheethead">
+      <div class="bg" id="shBg"></div>
+      <div class="ht"><small id="shCat"></small><h2><span id="shTitle"></span><span class="pr num" id="shPrice"></span></h2></div>
+      <button type="button" class="xbtn" id="shClose" aria-label="Tutup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1E1A1B" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="incl" id="shIncl"></div>
+    <nav class="stepper" id="stepper">
+      <button type="button" data-step="1"><b>1</b><span data-i="s1">Tarikh & masa</span></button>
+      <button type="button" data-step="2"><b>2</b><span data-i="s2">Maklumat</span></button>
+      <button type="button" data-step="3"><b>3</b><span data-i="s3">Deposit</span></button>
+    </nav>
+    <div class="sheetbody" id="sheetBody">
+      <div class="alert hidden" id="formAlert"></div>
+      <!-- 1 TARIKH -->
+      <div class="pane" data-pane="1">
+        <p class="sub" data-i="p1s">Tarikh berwarna merah telah penuh. Setiap slot hanya menerima satu tempahan.</p>
+        <div class="calwrap">
+          <div>
+            <div class="calhead">
+              <button type="button" class="btn small ghost" id="calPrev" aria-label="‹">‹</button>
+              <b id="calTitle"></b>
+              <button type="button" class="btn small ghost" id="calNext" aria-label="›">›</button>
+            </div>
+            <div class="cal" id="cal"></div>
+            <div class="legend">
+              <span><i style="background:var(--stone);border:1px solid var(--line)"></i><span data-i="lgAvail">Ada slot kosong</span></span>
+              <span><i style="background:var(--badbg)"></i><span data-i="lgFull">Penuh</span></span>
+              <span><i style="background:var(--ok);border-radius:50%"></i><span data-i="lgDot">Slot kosong</span></span>
+              <span data-i="lgWeekend" style="flex-basis:100%">Sabtu & Ahad: tiada penggambaran</span>
+            </div>
+          </div>
+          <div>
+            <div class="calhead"><b id="slotTitle"></b></div>
+            <div class="slots" id="slots"></div>
+          </div>
+        </div>
+      </div>
+      <!-- 2 MAKLUMAT -->
+      <div class="pane hidden" data-pane="2">
+        <p class="sub" data-i="p2s">Maklumat ini akan tertera dalam invois anda.</p>
+        <form class="form" id="infoForm" novalidate>
+          <div class="field"><label for="fBisnes" data-i="fBisnes">Nama bisnes *</label><input id="fBisnes" autocomplete="organization"><div class="err hidden" data-e="fBisnes" data-i="eReq">Ruangan ini wajib diisi.</div></div>
+          <div class="field"><label for="fJenis" data-i="fJenis">Jenis bisnes</label><select id="fJenis"></select></div>
+          <div class="field"><label for="fNama" data-i="fNama">Nama penuh *</label><input id="fNama" autocomplete="name"><div class="err hidden" data-e="fNama" data-i="eReq">Ruangan ini wajib diisi.</div></div>
+          <div class="field"><label for="fTel" data-i="fTel">No. telefon (WhatsApp) *</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="012-345 6789"><div class="err hidden" data-e="fTel" data-i="eTel">Sila masukkan nombor telefon yang sah.</div></div>
+          <div class="field"><label for="fEmel" data-i="fEmel">E-mel</label><input id="fEmel" type="email" autocomplete="email"><div class="err hidden" data-e="fEmel" data-i="eEmel">Format e-mel tidak sah.</div></div>
+          <div class="field"><label for="fSosial" data-i="fSosial">Akaun TikTok / Instagram bisnes</label><input id="fSosial" placeholder="@namabisnes"></div>
+          <div class="field full"><label for="fLokasi" data-i="fLokasi">Alamat / lokasi bisnes *</label><input id="fLokasi" autocomplete="street-address"><div class="err hidden" data-e="fLokasi" data-i="eReq">Ruangan ini wajib diisi.</div></div>
+          <div class="field full"><label for="fNota" data-i="fNota">Catatan kepada pasukan</label><textarea id="fNota" rows="2" data-ph="phNota"></textarea></div>
+        </form>
+      </div>
+      <!-- 3 DEPOSIT -->
+      <div class="pane hidden" data-pane="3">
+        <div class="billing">
+          <div><span data-i="bTotal">Harga pakej</span><b class="num" id="bTotal">RM0</b></div>
+          <div class="dep"><span data-i="bDep">Deposit hari ini</span><b class="num" id="bDep">RM50</b></div>
+          <div><span data-i="bBal">Baki semasa penggambaran</span><b class="num" id="bBal">RM0</b></div>
+        </div>
+        <div class="paygrid">
+          <div class="paybox"><h3 data-i="bankH">Pindahan bank (deposit atau bayaran penuh)</h3><dl class="acct" id="bankBox"></dl><button type="button" class="btn small ghost" id="copyAcc" style="margin-top:10px" data-i="copyAcc">Salin no. akaun</button><p style="margin:10px 0 0;font-size:13px;color:var(--muted)" data-i="payNote">Bayar deposit RM50 atau bayaran penuh ke akaun di atas. Sila hantar bukti pembayaran sebaik sahaja pembayaran dibuat.</p></div>
+        </div>
+        <label class="upload" for="fResit"><input type="file" id="fResit" accept="image/*,application/pdf"><span id="resitLabel" data-i="resitL">Muat naik resit pembayaran (gambar atau PDF, maksimum 5MB)</span></label>
+        <div class="field"><div class="err hidden" id="eResit"></div></div>
+        <label class="check"><input type="checkbox" id="fTnc"><span><span data-i="tncAgree">Saya telah membaca dan bersetuju dengan</span> <button type="button" class="linkbtn" id="openTnc" data-i="tncLink">Terma & Syarat</button>.</span></label>
+        <div class="field"><div class="err hidden" id="eTnc" data-i="eTnc">Sila bersetuju dengan Terma & Syarat.</div></div>
+      </div>
+      <!-- SELESAI -->
+      <div class="pane hidden" data-pane="done">
+        <div class="donebox">
+          <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+          <h2 data-i="doneH">Tempahan diterima</h2>
+          <div class="code" id="doneCode"></div>
+          <p id="doneTxt" style="max-width:52ch;margin:4px auto 0;color:var(--muted)"></p>
+          <dl class="recap" id="doneRecap"></dl>
+          <ul class="nexts" id="doneNext"></ul>
+          <div class="acts">
+            <a class="btn" id="gcalBtn" href="#" target="_blank" rel="noopener" data-i="gcal">Simpan ke Google Calendar</a>
+            <a class="btn primary" id="invBtn" href="#" target="_blank" rel="noopener" data-i="invBtn">Muat turun invois (PDF)</a>
+            <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener" data-i="waBtn">Hubungi kami di WhatsApp</a>
+            <button class="btn ghost" type="button" id="againBtn" data-i="again">Tempahan baharu</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="sheetfoot" id="sheetFoot">
+      <div class="sum"><b class="num" id="ftTotal">RM0</b><span id="ftInfo"></span></div>
+      <button type="button" class="btn ghost" id="backBtn" data-i="back">Kembali</button>
+      <button type="button" class="btn primary" id="nextBtn" data-i="next">Seterusnya</button>
+    </div>
+  </div>
+</div>
+
+<div class="overlay" id="tncOv" role="dialog" aria-modal="true" aria-labelledby="tncOvH">
+  <div class="card"><h2 id="tncOvH" style="font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:22px;margin-bottom:10px" data-i="tncH">Terma & Syarat</h2><ol id="tncList2" style="padding-left:20px;font-size:13.5px;display:flex;flex-direction:column;gap:6px"></ol><div style="text-align:right;margin-top:12px"><button class="btn primary small" type="button" id="tncClose" data-i="tncOk">Saya faham</button></div></div>
+</div>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.6.4.1.1.1.7-.1 1.4z"/></svg><span data-i="fab">Tanya kami</span></a>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var BOOT=/*__BOOT__*/null;
+if(!BOOT){BOOT={catalog:[],taken:{},cfg:{}};}
+function callApi(name,payload,done){fetch("api.php?a="+name,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload||{}),credentials:"same-origin"}).then(function(r){return r.json();}).then(function(r){done(r);},function(){done(null);});}
+var CFG=BOOT.cfg||{};
+var DEPOSIT=Number(CFG.deposit||50);
+var SLOTS=[{k:"pagi",ms:"Pagi",en:"Morning",t:"9:00 am – 12:00 pm"},{k:"tghari",ms:"Tengah hari",en:"Midday",t:"12:00 pm – 3:00 pm"},{k:"petang",ms:"Petang",en:"Afternoon",t:"3:00 pm – 7:00 pm"}];
+var JENIS={FnB:{ms:["Kafe","Restoran / kedai makan","Gerai / food truck","Kedai pastri / bakeri","Lain-lain"],en:["Café","Restaurant","Stall / food truck","Pastry shop / bakery","Others"]},
+  Service:{ms:["Klinik / kesihatan","Kedai / butik","Telekomunikasi","Kedai emas / barang kemas","Tempat menarik / penginapan","Seni & budaya","Perkhidmatan lain"],en:["Clinic / health","Shop / boutique","Telecommunications","Jewellery shop","Attraction / accommodation","Arts & culture","Other services"]}};
+var MON={ms:["Januari","Februari","Mac","April","Mei","Jun","Julai","Ogos","September","Oktober","November","Disember"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
+var DOW={ms:["Ahd","Isn","Sel","Rab","Kha","Jum","Sab"],en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"]};
+var DOWL={ms:["Ahad","Isnin","Selasa","Rabu","Khamis","Jumaat","Sabtu"],en:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"]};
+
+var T={ms:{
+ tagline:"Rasa · Kenal · Cinta Batu Pahat",eyebrow:"Paid Review · Tourism Batu Pahat",h1:"Tempah ulasan bisnes anda",
+ heroP:"Pasukan kami akan hadir, merasai dan merakam bisnes anda, kemudian memperkenalkannya kepada peneroka Batu Pahat melalui TikTok, Instagram, Facebook dan Threads.",
+ catH:"Pilih kategori bisnes",catP:"Tekan kategori yang paling sesuai dengan bisnes anda.",fnbSub:"Kafe · Restoran · Gerai makanan · Kedai pastri",svcSub:"Klinik · Kedai & butik · Perkhidmatan · Tempat menarik",seePkg:"Lihat pakej",nPkg:"{n} pakej · dari {p}",
+ pkgH:"Pilih pakej",pkgHc:"Pakej {c}",pkgP:"Tekan pakej untuk memilih tarikh dan membuat tempahan.",pkgPick:"Pilih kategori di atas untuk melihat pakej.",book:"Tempah pakej ini",
+ s1:"Tarikh & masa",s2:"Maklumat",s3:"Deposit",
+ p1s:"Tarikh berwarna merah telah penuh. Setiap slot hanya menerima satu tempahan.",
+ lgAvail:"Ada slot kosong",lgFull:"Penuh",lgDot:"Slot kosong",slotPick:"Pilih slot masa",slotFirst:"Sila pilih tarikh pada kalendar terlebih dahulu.",avail:"Kosong",taken:"Penuh",
+ p2s:"Maklumat ini akan tertera dalam invois anda.",
+ heroGo:"Lihat pakej & harga",heroWa:"Tanya di WhatsApp",trust:"Persatuan pelancongan rasmi daerah Batu Pahat",fab:"Tanya kami",waAsk:"Assalamualaikum TourismBP, saya ingin bertanya tentang pakej Paid Review.",faqH:"Soalan lazim",gcal:"Simpan ke Google Calendar",rcDate:"Tarikh",rcSlot:"Slot",rcPkg:"Pakej",rcBal:"Baki bayaran",nx1:"Pasukan TourismBP akan menyemak deposit dan menghubungi anda melalui WhatsApp.",nx2:"Anda akan menerima peringatan 2 hari sebelum penggambaran, dengan pilihan untuk sahkan atau tukar tarikh.",nx3:"Sediakan menu, produk atau perkhidmatan yang ingin ditonjolkan pada hari penggambaran.",gcTitle:"Penggambaran Paid Review TourismBP",
+ fBisnes:"Nama bisnes *",fJenis:"Jenis bisnes",fNama:"Nama penuh *",fTel:"No. telefon (WhatsApp) *",fEmel:"E-mel (pilihan)",fSosial:"Akaun TikTok / Instagram bisnes (pilihan)",fLokasi:"Alamat / lokasi bisnes *",fNota:"Catatan kepada pasukan (pilihan)",
+ phNota:"Contoh: menu atau produk yang ingin ditonjolkan, waktu operasi, keperluan khas",
+ eReq:"Ruangan ini wajib diisi.",eTel:"Sila masukkan nombor telefon yang sah.",eEmel:"Format e-mel tidak sah.",
+ bTotal:"Harga pakej",bDep:"Deposit hari ini",bBal:"Baki semasa penggambaran",
+ bankH:"Pindahan bank (deposit atau bayaran penuh)",payNote:"Bayar deposit RM50 atau bayaran penuh ke akaun di atas. Sila hantar bukti pembayaran sebaik sahaja pembayaran dibuat.",lgWeekend:"Sabtu & Ahad: tiada penggambaran",lgClosed:"Tutup (hujung minggu)",bank:"Bank",accName:"Nama akaun",accNo:"No. akaun",copyAcc:"Salin no. akaun",pending:"Maklumat akaun akan dikemas kini. Sila hubungi kami di WhatsApp.",qrPending:"Kod QR akan dikemas kini. Sila gunakan pindahan bank atau hubungi kami.",
+ resitL:"Muat naik resit pembayaran (gambar atau PDF, maksimum 5MB)",resitOk:"Resit dipilih: ",eResit:"Saiz fail melebihi 5MB.",
+ tncAgree:"Saya telah membaca dan bersetuju dengan",tncLink:"Terma & Syarat",eTnc:"Sila bersetuju dengan Terma & Syarat.",tncH:"Terma & Syarat Paid Review bersama TourismBP",tncOk:"Saya faham",
+ back:"Kembali",next:"Seterusnya",submit:"Hantar tempahan",sending:"Menghantar...",close:"Tutup",
+ doneH:"Tempahan diterima",doneTxt:"Terima kasih, {n}. Pasukan TourismBP akan menyemak deposit anda dan menghubungi anda melalui WhatsApp untuk pengesahan.",invBtn:"Muat turun invois (PDF)",waBtn:"Hubungi kami di WhatsApp",again:"Tempahan baharu",
+ vidH:"Video pilihan TourismBP",vidAll:"Lihat semua di TikTok →",vidWatch:"Tonton di TikTok",
+ eSlot:"Sila pilih tarikh dan slot masa.",eTaken:"Maaf, slot ini baru sahaja ditempah. Sila pilih slot lain.",eSend:"Tempahan tidak dapat dihantar. Sila semak sambungan internet dan cuba lagi, atau hubungi kami di WhatsApp.",
+ copied:"Disalin.",copyFail:"Tidak dapat menyalin.",pkgWord:"Pakej",subWord:"Langganan",best:"Pilihan terbaik",depLine:"Deposit {d} · baki {b}",
+ rspNota:"Sebab / catatan (pilihan)",rspSahH:"Sahkan kehadiran penggambaran",rspSahP:"Tekan butang di bawah untuk mengesahkan bahawa sesi penggambaran Paid Review anda akan diteruskan seperti yang dijadualkan.",rspSahBtn:"Sahkan kehadiran",
+ rspTukarH:"Tukar tarikh penggambaran",rspTukarP:"Pilih tarikh dan slot baharu yang masih kosong. Pihak TourismBP akan mengesahkan perubahan ini melalui WhatsApp.",rspTukarBtn:"Hantar permintaan tukar tarikh",rspKod:"Kod tempahan: {k}",
+ rspOkSahH:"Kehadiran disahkan",rspOkSahP:"Terima kasih. Kehadiran anda telah direkodkan. Pasukan TourismBP akan hadir seperti yang dijadualkan.",rspOkTukarH:"Permintaan dihantar",rspOkTukarP:"Permintaan tukar tarikh anda telah diterima. Pihak TourismBP akan menghubungi anda melalui WhatsApp untuk pengesahan.",rspWaMsg:"Assalamualaikum TourismBP, berkenaan tempahan {k}.",
+ waGreet:"Assalamualaikum TourismBP, saya ingin bertanya tentang tempahan {k}.",
+ h1t:"Pilih pakej",h1d:"FnB atau Service, ikut bisnes anda",h2t:"Pilih tarikh & slot",h2d:"Kalendar menunjukkan slot yang masih kosong",h3t:"Bayar deposit RM50",h3d:"Invois PDF terus boleh dimuat turun",h4t:"Kami sahkan & rakam",h4d:"Pengesahan melalui WhatsApp, video disiarkan dalam 7 hari bekerja",reach:"Jumlah pengikut",nAcc:"{n} akaun",followers:"pengikut",accTop:"Capaian terbesar",accH:"Akaun yang akan mempromosi bisnes anda",youGet:"Anda dapat",depOnly:"Deposit RM50 sahaja"
+},en:{
+ tagline:"Taste · Discover · Love Batu Pahat",eyebrow:"Paid Review · Tourism Batu Pahat",h1:"Book a review for your business",
+ heroP:"Our team will visit, experience and film your business, then introduce it to Batu Pahat explorers on TikTok, Instagram, Facebook and Threads.",
+ catH:"Choose your business category",catP:"Select the category that best fits your business.",fnbSub:"Cafés · Restaurants · Food stalls · Pastry shops",svcSub:"Clinics · Shops & boutiques · Services · Attractions",seePkg:"View packages",nPkg:"{n} packages · from {p}",
+ pkgH:"Choose a package",pkgHc:"{c} packages",pkgP:"Tap a package to choose a date and make a booking.",pkgPick:"Choose a category above to view packages.",book:"Book this package",
+ s1:"Date & time",s2:"Details",s3:"Deposit",
+ p1s:"Dates in red are fully booked. Each slot accepts one booking only.",
+ lgAvail:"Slots available",lgFull:"Fully booked",lgDot:"Open slot",slotPick:"Choose a time slot",slotFirst:"Please select a date on the calendar first.",avail:"Available",taken:"Booked",
+ p2s:"These details will appear on your invoice.",
+ heroGo:"View packages & prices",heroWa:"Ask on WhatsApp",trust:"The official tourism association of Batu Pahat district",fab:"Ask us",waAsk:"Hello TourismBP, I would like to ask about the Paid Review packages.",faqH:"Frequently asked questions",gcal:"Save to Google Calendar",rcDate:"Date",rcSlot:"Slot",rcPkg:"Package",rcBal:"Balance due",nx1:"The TourismBP team will verify your deposit and contact you on WhatsApp.",nx2:"You will receive a reminder 2 days before filming, with the option to confirm or reschedule.",nx3:"Prepare the menu, products or services you want to highlight on filming day.",gcTitle:"TourismBP Paid Review filming",
+ fBisnes:"Business name *",fJenis:"Business type",fNama:"Full name *",fTel:"Phone number (WhatsApp) *",fEmel:"Email (optional)",fSosial:"Business TikTok / Instagram (optional)",fLokasi:"Business address / location *",fNota:"Notes for our team (optional)",
+ phNota:"E.g. menu items or products to highlight, opening hours, special requirements",
+ eReq:"This field is required.",eTel:"Please enter a valid phone number.",eEmel:"Invalid email format.",
+ bTotal:"Package price",bDep:"Deposit today",bBal:"Balance on filming day",
+ bankH:"Bank transfer (deposit or full payment)",payNote:"Pay the RM50 deposit or the full amount to the account above. Please send proof of payment once paid.",lgWeekend:"Saturday & Sunday: no filming",lgClosed:"Closed (weekend)",bank:"Bank",accName:"Account name",accNo:"Account no.",copyAcc:"Copy account no.",pending:"Account details will be updated. Please contact us on WhatsApp.",qrPending:"QR code will be updated. Please use bank transfer or contact us.",
+ resitL:"Upload payment receipt (image or PDF, max 5MB)",resitOk:"Receipt selected: ",eResit:"File size exceeds 5MB.",
+ tncAgree:"I have read and agree to the",tncLink:"Terms & Conditions",eTnc:"Please agree to the Terms & Conditions.",tncH:"Terms & Conditions: Paid Review with TourismBP",tncOk:"I understand",
+ back:"Back",next:"Continue",submit:"Submit booking",sending:"Submitting...",close:"Close",
+ doneH:"Booking received",doneTxt:"Thank you, {n}. The TourismBP team will verify your deposit and contact you on WhatsApp for confirmation.",invBtn:"Download invoice (PDF)",waBtn:"Contact us on WhatsApp",again:"New booking",
+ vidH:"Featured TourismBP videos",vidAll:"See all on TikTok →",vidWatch:"Watch on TikTok",
+ eSlot:"Please choose a date and time slot.",eTaken:"Sorry, this slot was just booked. Please choose another slot.",eSend:"Your booking could not be submitted. Please check your connection and try again, or contact us on WhatsApp.",
+ copied:"Copied.",copyFail:"Unable to copy.",pkgWord:"Package",subWord:"Subscription",best:"Best choice",depLine:"Deposit {d} · balance {b}",
+ rspNota:"Reason / notes (optional)",rspSahH:"Confirm your shoot",rspSahP:"Tap the button below to confirm that your Paid Review shoot will go ahead as scheduled.",rspSahBtn:"Confirm attendance",
+ rspTukarH:"Reschedule your shoot",rspTukarP:"Choose a new date and an open slot. TourismBP will confirm the change with you on WhatsApp.",rspTukarBtn:"Send reschedule request",rspKod:"Booking code: {k}",
+ rspOkSahH:"Attendance confirmed",rspOkSahP:"Thank you. Your attendance has been recorded. The TourismBP team will arrive as scheduled.",rspOkTukarH:"Request sent",rspOkTukarP:"Your reschedule request has been received. TourismBP will contact you on WhatsApp to confirm.",rspWaMsg:"Hello TourismBP, regarding booking {k}.",
+ waGreet:"Hello TourismBP, I would like to ask about booking {k}.",
+ h1t:"Choose a package",h1d:"FnB or Service, to suit your business",h2t:"Pick a date & slot",h2d:"The calendar shows which slots are still open",h3t:"Pay a RM50 deposit",h3d:"Download your PDF invoice instantly",h4t:"We confirm & film",h4d:"Confirmation via WhatsApp, video published within 7 working days",reach:"Total followers",nAcc:"{n} accounts",followers:"followers",accTop:"Largest reach",accH:"Accounts that will promote your business",youGet:"You get",depOnly:"Only RM50 deposit"
+}};
+var TNC={ms:[
+ "Tempahan hanya disahkan selepas deposit sebanyak RM50 diterima dan disemak oleh pihak TourismBP. Deposit ini akan ditolak daripada jumlah harga pakej.",
+ "Baki bayaran hendaklah dijelaskan pada hari penggambaran, sebelum video disiarkan.",
+ "Tarikh dan slot masa tertakluk kepada pengesahan. Pihak TourismBP akan menghubungi pelanggan melalui WhatsApp.",
+ "Penukaran tarikh dibenarkan sekali sahaja dengan notis sekurang-kurangnya 3 hari bekerja.",
+ "Pembatalan kurang daripada 48 jam sebelum penggambaran akan menyebabkan deposit tidak dikembalikan.",
+ "Pelanggan menyediakan makanan, produk atau perkhidmatan yang diperlukan untuk tujuan penggambaran.",
+ "Ulasan disampaikan secara jujur dan beretika, selaras dengan nilai TourismBP. Pelanggan boleh menyemak draf sekali sebelum disiarkan bagi pembetulan fakta seperti harga, lokasi dan waktu operasi.",
+ "Video akan disiarkan dalam tempoh 7 hari bekerja selepas penggambaran, kecuali dipersetujui sebaliknya.",
+ "Jumlah tontonan, pengikut atau jualan tidak dijamin.",
+ "Pelanggan dibenarkan berkongsi semula video dengan memberi kredit kepada @tourismbp. Hak cipta video kekal milik TourismBP.",
+ "Bagi pakej yang melibatkan platform Boss Q, Boss Q tidak muncul dalam video kecuali dinyatakan dalam pakej.",
+ "Maklumat peribadi pelanggan digunakan untuk urusan tempahan sahaja, selaras dengan Akta Perlindungan Data Peribadi 2010."
+],en:[
+ "A booking is confirmed only after the RM50 deposit has been received and verified by TourismBP. The deposit will be deducted from the package price.",
+ "The balance is payable on the filming day, before the video is published.",
+ "Dates and time slots are subject to confirmation. TourismBP will contact the client via WhatsApp.",
+ "One change of date is permitted with at least 3 working days' notice.",
+ "Cancellations made less than 48 hours before filming will result in the deposit being forfeited.",
+ "The client provides the food, products or services required for filming.",
+ "Reviews are delivered honestly and ethically, in line with TourismBP's values. The client may review the draft once before publication to correct facts such as prices, location and opening hours.",
+ "Videos will be published within 7 working days after filming, unless otherwise agreed.",
+ "Views, followers or sales are not guaranteed.",
+ "The client may share the video with credit to @tourismbp. Copyright of the video remains with TourismBP.",
+ "For packages involving the Boss Q platform, Boss Q does not appear in the video unless stated in the package.",
+ "Personal data is used solely for booking purposes, in accordance with the Personal Data Protection Act 2010."
+]};
+
+var lang="ms";try{var sl=localStorage.getItem("tbp_lang");if(sl==="en"||sl==="ms")lang=sl;}catch(e){}
+var cat="FnB",pick=null,step=1,selDate=null,selSlot=null,viewYM=null,resit=null,sending=false,sheetOpen=false;
+var taken=BOOT.taken||{};
+
+function $(s){return document.querySelector(s);}
+function el(tag,attrs){var n=document.createElement(tag);if(attrs)for(var k in attrs){var v=attrs[k];if(v==null)continue;if(k==="text")n.textContent=v;else if(k==="html")n.innerHTML=v;else if(k.indexOf("on")===0)n.addEventListener(k.slice(2),v);else n.setAttribute(k,v);}
+  function add(c){if(c==null||c===false)return;if(Array.isArray(c)){c.forEach(add);return;}n.appendChild(c.nodeType?c:document.createTextNode(String(c)));}for(var i=2;i<arguments.length;i++)add(arguments[i]);return n;}
+function t(k,v){var s=(T[lang][k]!=null?T[lang][k]:T.ms[k])||"";if(v)for(var x in v)s=s.split("{"+x+"}").join(v[x]);return s;}
+function rm(n){return "RM"+Number(n||0).toLocaleString("en-MY");}
+function pad(n){return String(n).padStart(2,"0");}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+function parseISO(s){var a=s.split("-").map(Number);return new Date(a[0],a[1]-1,a[2]);}
+function today(){var d=new Date();d.setHours(0,0,0,0);return d;}
+function minDate(){var d=today();d.setDate(d.getDate()+1);return d;}
+function maxDate(){var d=today();d.setDate(d.getDate()+120);return d;}
+function longDate(s){var d=parseISO(s);return DOWL[lang][d.getDay()]+", "+d.getDate()+" "+MON[lang][d.getMonth()]+" "+d.getFullYear();}
+function toast(m){var n=$("#toast");n.textContent=m;n.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(function(){n.classList.remove("on");},1800);}
+function catOf(set){return set==="Set 2"?"Service":"FnB";}
+function catalog(){return (BOOT.catalog||[]);}
+function slotObj(k){for(var i=0;i<SLOTS.length;i++)if(SLOTS[i].k===k)return SLOTS[i];return null;}
+function takenFor(ds){var v=taken[ds];if(!v)return [];if(v==="all"||(v.indexOf&&v.indexOf("all")>=0))return SLOTS.map(function(s){return s.k;});return v;}
+function isClosedDay(dt){return (CFG.tutupHari||[0,6]).indexOf(dt.getDay())>=0;}
+function freeCount(ds){if(isClosedDay(parseISO(ds)))return 0;return SLOTS.length-takenFor(ds).length;}
+function tickIco(){return el("span",{html:'<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#F1220F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>'}).firstChild;}
+
+/* ---------- Ilustrasi Batu Pahat ---------- */
+var SKY='<defs><linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5C0E07"/><stop offset=".45" stop-color="#C41A0B"/><stop offset=".8" stop-color="#F1531F"/><stop offset="1" stop-color="#FF9A4D"/></linearGradient><linearGradient id="rivG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7E1209"/><stop offset="1" stop-color="#2A0804"/></linearGradient></defs>';
+function skyline(op){ /* siluet Batu Pahat: tugu, menara jam, pokok kelapa, deretan kedai */
+  return '<g fill="#3A0A05" opacity="'+op+'"><path d="M40 170 L46 104 L58 100 L64 170Z"/><rect x="92" y="128" width="16" height="42"/><path d="M88 128 L100 112 L112 128Z"/><rect x="130" y="146" width="44" height="24"/><rect x="176" y="138" width="36" height="32"/><rect x="214" y="150" width="40" height="20"/><rect x="300" y="142" width="30" height="28"/><rect x="332" y="134" width="22" height="36"/><path d="M262 170 q2 -30 6 -44 q-14 -2 -22 6 q10 -10 22 -8 q-6 -10 -18 -10 q14 -2 20 8 q4 -12 16 -12 q-12 4 -14 14 q12 -4 22 4 q-12 -2 -20 4 q-2 14 -4 38Z"/><path d="M380 170 q2 -26 5 -38 q-12 -2 -19 5 q9 -9 19 -7 q-5 -9 -16 -9 q12 -2 18 7 q3 -10 14 -10 q-10 3 -12 12 q10 -3 19 3 q-10 -2 -17 3 q-2 12 -4 34Z"/><rect x="0" y="168" width="480" height="4"/></g>';
+}
+function river(y){return '<rect y="'+y+'" width="480" height="'+(260-y)+'" fill="url(#rivG)"/><g stroke="#FFB27A" stroke-linecap="round" opacity=".55"><path d="M300 '+(y+10)+' h70 M318 '+(y+20)+' h40 M330 '+(y+30)+' h18" stroke-width="3"/></g><g stroke="#fff" opacity=".12" stroke-width="2" fill="none"><path d="M0 '+(y+18)+' q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/><path d="M0 '+(y+40)+' q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0"/></g>';}
+function illusFnB(){
+  return '<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+SKY+'<rect width="480" height="260" fill="url(#skyG)"/><circle cx="340" cy="150" r="48" fill="#FFC24B" opacity=".9"/>'+skyline(.5)+river(170)+
+  '<rect x="0" y="198" width="480" height="62" fill="#F3E7DA"/><rect x="0" y="198" width="480" height="6" fill="#E2D2C1"/>'+
+  /* mangkuk mee */ '<g transform="translate(150 200)"><path d="M-74 -6 H74 Q70 50 0 54 Q-70 50 -74 -6Z" fill="#fff"/><path d="M-72 4 H72" stroke="#F1220F" stroke-width="5"/><ellipse cx="0" cy="-6" rx="74" ry="14" fill="#C2491A"/><path d="M-56 -8 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0" stroke="#F5C518" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-48 -2 q10 -8 20 0 t20 0 t20 0 t20 0" stroke="#FFD95A" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M14 -14 q14 -14 26 -2 q-6 2 -12 6 q-8 -4 -14 -4Z" fill="#FF7A45"/><circle cx="-30" cy="-12" r="7" fill="#fff"/><circle cx="-30" cy="-12" r="3.5" fill="#F5B000"/><path d="M-10 -12 l8 -6 l6 6Z" fill="#3E9B4F"/><g stroke="#fff" stroke-width="3" fill="none" opacity=".75" stroke-linecap="round"><path d="M-20 -30 c-8 -10 8 -14 0 -26"/><path d="M4 -32 c-8 -10 8 -14 0 -26"/><path d="M28 -30 c-8 -10 8 -14 0 -26"/></g><path d="M60 -40 L104 -66 M66 -34 L110 -58" stroke="#8A5A3C" stroke-width="4" stroke-linecap="round"/></g>'+
+  /* pinggan nasi lemak */ '<g transform="translate(330 214)"><ellipse cx="0" cy="8" rx="78" ry="22" fill="#fff"/><ellipse cx="0" cy="4" rx="64" ry="16" fill="#2F7D3A"/><path d="M-30 4 a26 22 0 0 1 52 0Z" fill="#FBF8F2"/><circle cx="34" cy="-2" r="13" fill="#fff"/><circle cx="34" cy="-2" r="6.5" fill="#F5B000"/><path d="M-50 6 q10 -14 22 -2 q-10 8 -22 2Z" fill="#B3160A"/><g fill="#9AD27A" stroke="#4E8C3A" stroke-width="1.5"><ellipse cx="10" cy="12" rx="8" ry="4"/><ellipse cx="24" cy="14" rx="8" ry="4"/></g><g fill="#B7782F"><circle cx="-14" cy="12" r="3"/><circle cx="-8" cy="14" r="3"/><circle cx="-20" cy="15" r="3"/></g></g>'+
+  /* cawan kopi */ '<g transform="translate(440 214)"><path d="M-18 -18 H18 L14 14 H-14Z" fill="#fff"/><ellipse cx="0" cy="-18" rx="18" ry="5" fill="#6B3B1F"/><path d="M18 -10 q12 2 8 14 q-4 6 -12 4" stroke="#fff" stroke-width="4" fill="none"/><g stroke="#fff" stroke-width="2.5" fill="none" opacity=".7" stroke-linecap="round"><path d="M-6 -28 c-6 -8 6 -10 0 -20"/><path d="M6 -28 c-6 -8 6 -10 0 -20"/></g></g></svg>';
+}
+function illusService(){
+  var shop=function(x,w,h,col,sign){return '<g transform="translate('+x+' 0)"><rect x="0" y="'+(206-h)+'" width="'+w+'" height="'+h+'" fill="#F7F0E6"/><rect x="0" y="'+(206-h)+'" width="'+w+'" height="10" fill="'+col+'"/><rect x="8" y="'+(222-h)+'" width="'+(w-16)+'" height="16" rx="3" fill="#fff" stroke="'+col+'" stroke-width="2"/>'+sign+
+    '<g>'+[0,1,2,3,4,5].map(function(i){var sw=(w-8)/6;return '<rect x="'+(4+i*sw)+'" y="'+(246-h)+'" width="'+sw+'" height="12" fill="'+(i%2?"#fff":col)+'"/>';}).join("")+'</g>'+
+    '<rect x="10" y="'+(262-h)+'" width="'+(w-20)+'" height="'+(h-60)+'" fill="#4A2A22" opacity=".85"/><rect x="'+(w/2-1)+'" y="'+(262-h)+'" width="2" height="'+(h-60)+'" fill="#F7F0E6"/></g>';};
+  return '<svg viewBox="0 0 480 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+SKY+'<rect width="480" height="260" fill="url(#skyG)"/><circle cx="96" cy="140" r="44" fill="#FFC24B" opacity=".85"/>'+skyline(.35)+
+  '<rect x="0" y="206" width="480" height="54" fill="#2A1612"/><rect x="0" y="206" width="480" height="5" fill="#4A2A22"/>'+
+  /* tugu batu */ '<g><path d="M50 206 L64 58 L94 58 L108 206Z" fill="#E6D6BF"/><path d="M79 58 L94 58 L108 206 L79 206Z" fill="#CDB89C"/><path d="M60 58 L98 58 L94 46 L64 46Z" fill="#D9C7AC"/><g stroke="#B9A385" stroke-width="2"><path d="M58 120 H100"/><path d="M54 160 H104"/><path d="M62 90 H96"/></g><rect x="40" y="200" width="78" height="8" fill="#B9A385"/></g>'+
+  /* pokok kelapa */ '<g><path d="M150 206 q-4 -50 8 -98" stroke="#5A3A26" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="#1F5A2E"><path d="M158 108 q-30 -12 -50 8 q24 -6 50 -8Z"/><path d="M158 108 q24 -24 52 -12 q-28 0 -52 12Z"/><path d="M158 108 q-14 -30 -40 -30 q22 10 40 30Z"/><path d="M158 108 q8 -32 34 -38 q-20 16 -34 38Z"/><path d="M158 108 q10 18 28 30 q-22 -8 -28 -30Z"/></g></g>'+
+  shop(196,84,120,"#F1220F",'<path d="M232 '+(206-120+19)+' h12 M238 '+(206-120+13)+' v12" stroke="#F1220F" stroke-width="3"/>')+
+  shop(286,92,104,"#1E1A1B",'<circle cx="332" cy="'+(206-104+20)+'" r="4" fill="#F5C518"/>')+
+  shop(384,82,128,"#B5160A",'<path d="M418 '+(206-128+24)+' l8 -8 l8 8" stroke="#B5160A" stroke-width="3" fill="none"/>')+
+  /* lampu jalan */ '<g><rect x="470" y="120" width="4" height="86" fill="#1E1A1B"/><circle cx="472" cy="116" r="7" fill="#FFE08A"/><circle cx="472" cy="116" r="14" fill="#FFE08A" opacity=".25"/></g></svg>';
+}
+/* Kepala kad pakej: langit senja + siluet BP + ikon */
+function pkgArt(p){
+  var svc=p.set==="Set 2",k=p.pakej,uid="a"+p.set.replace(/\W/g,"")+k;
+  var g1=svc?"#1E1A1B":"#5C0E07",g2=svc?"#7E1209":"#F1220F",g3=svc?"#C41A0B":"#FF8A3D";
+  var icon;
+  if(k==="A")icon='<g transform="translate(196 50)" stroke="#fff" stroke-width="2.6" fill="none"><circle r="26"/><circle r="18" opacity=".45"/><path d="M0-14 L7 0 L0 14 L-7 0Z" fill="#F5C518" stroke="none"/><circle r="3" fill="#fff" stroke="none"/></g>';
+  else if(k==="B"&&!svc)icon='<g transform="translate(196 58)" stroke="#fff" stroke-width="2.6" fill="none"><path d="M-30 0 H30 A30 24 0 0 1 -30 0Z" fill="rgba(255,255,255,.14)"/><path d="M-14-10 c-5-7 5-9 0-16 M0-10 c-5-7 5-9 0-16 M14-10 c-5-7 5-9 0-16"/><path d="M18 2 L40 -22" stroke="#F5C518"/></g>';
+  else if(k==="B"||(k==="C"&&!svc))icon='<g transform="translate(196 52)" stroke="#fff" stroke-width="2.6" fill="none"><rect x="-30" y="-18" width="44" height="36" rx="7" fill="rgba(255,255,255,.12)"/><path d="M14-7 L30-16 V16 L14 7Z"/><circle cx="-8" cy="0" r="9" stroke="#F5C518"/></g>';
+  else if(k==="C"||k==="D")icon='<g transform="translate(186 20)" stroke="#fff" stroke-width="2.4" fill="none"><path d="M-8 64 L-2 10 L12 10 L18 64Z" fill="rgba(255,255,255,.16)"/><path d="M-3 30 H14 M-5 46 H16" opacity=".7"/><path d="M30 8 L42 -4 M36 14 L48 8" stroke="#F5C518"/></g>';
+  else icon='<g transform="translate(196 52)" stroke="#fff" stroke-width="2.6" fill="none"><rect x="-26" y="-22" width="52" height="46" rx="8" fill="rgba(255,255,255,.12)"/><path d="M-26-9 H26 M-13-29 V-15 M13-29 V-15"/><path d="M-13 4 h6 M-2 4 h6 M9 4 h6 M-13 14 h6 M-2 14 h6" stroke="#F5C518"/></g>';
+  return '<svg viewBox="0 0 260 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g1+'"/><stop offset=".7" stop-color="'+g2+'"/><stop offset="1" stop-color="'+g3+'"/></linearGradient></defs><rect width="260" height="120" fill="url(#'+uid+')"/><circle cx="210" cy="78" r="30" fill="#FFC24B" opacity=".35"/>'+
+    '<g fill="#2A0804" opacity=".45"><path d="M20 98 L24 62 L32 60 L36 98Z"/><rect x="60" y="78" width="10" height="20"/><path d="M57 78 L65 68 L73 78Z"/><rect x="84" y="84" width="26" height="14"/><rect x="112" y="80" width="20" height="18"/><path d="M146 98 q1 -18 4 -26 q-8 -1 -12 4 q6 -6 12 -5 q-3 -6 -10 -6 q8 -1 11 5 q2 -7 9 -7 q-7 2 -8 8 q7 -2 12 2 q-7 -1 -11 2 q-1 8 -2 23Z"/></g>'+
+    '<rect y="98" width="260" height="22" fill="#2A0804" opacity=".55"/><path d="M0 106 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".18"/>'+icon+'</svg>';
+}
+function catPic(c){var ph=(CFG.photos||{})[c==="FnB"?"fnb":"service"];return ph?'<img src="'+ph+'" alt="">':(c==="FnB"?illusFnB():illusService());}
+
+/* ---------- Teks pakej (sama seperti poster) ---------- */
+function pkgLines(p){var L=lang==="en";var lines=[(L?"Promotion on ":"Promosi di platform ")+(p.platform||[]).join(" + "),(p.followers||"")+" followers"];(p.items||[]).forEach(function(it){lines.push(L?(it.en||it.ms):it.ms);});return lines;}
+function pkgName(p){return p.pakej==="Subscription"?t("subWord"):t("pkgWord")+" "+p.pakej;}
+
+function renderCats(){
+  ["FnB","Service"].forEach(function(c){
+    var list=catalog().filter(function(p){return catOf(p.set)===c;});
+    var min=list.reduce(function(m,p){return Math.min(m,p.harga);},Infinity);
+    $("#cnt"+c).textContent=t("nPkg",{n:list.length,p:rm(isFinite(min)?min:0)});
+    $("#pic"+c).innerHTML=catPic(c);
+  });
+  document.querySelectorAll(".cat").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-cat")===cat?"true":"false");});
+}
+var PLAT={"Tourism BP":["TB","#F1220F"],"Yok Mangan":["YM","#E58A00"],"Boss Q":["BQ","#1E1A1B"]};
+var ACC={"Tourism BP":{ab:"TB",c:"#F1220F",h:"@tourismbp",f:22.4,ms:"Akaun rasmi pelancongan BP",en:"Official Batu Pahat tourism account",lms:"Akaun rasmi persatuan pelancongan daerah. Penontonnya sedang mencari tempat makan dan jalan-jalan di Batu Pahat.",len:"The district tourism association's official account. Its audience is actively looking for places to eat and explore in Batu Pahat."},
+ "Yok Mangan":{ab:"YM",c:"#E58A00",h:"Yok Mangan Fest",f:26.6,ms:"Komuniti pencinta makanan",en:"Food-lover community",lms:"Komuniti pencinta makanan di sebalik festival makan Yok Mangan Fest. Paling sesuai untuk kafe, restoran dan gerai.",len:"The food-lover community behind Yok Mangan Fest. Ideal for cafés, restaurants and stalls."},
+ "Boss Q":{ab:"BQ",c:"#1E1A1B",h:"@mtsqairy",f:131.9,ms:"Capaian terbesar rangkaian",en:"Largest reach in the network",lms:"Pencipta kandungan dengan capaian terbesar dalam rangkaian kami. Bisnes anda sampai kepada audiens yang jauh lebih luas.",len:"The content creator with the largest reach in our network. Your business reaches a far wider audience."}};
+var ACC_ORDER=["Tourism BP","Yok Mangan","Boss Q"],ACC_MAX=131.9;
+function accsOf(p){var set={};(p.platform||[]).forEach(function(n){set[n]=1;});
+  String(p.followers||"").split("+").forEach(function(x){var m=x.match(/([\d.]+)\s*K/i);if(!m)return;var v=parseFloat(m[1]);ACC_ORDER.forEach(function(n){if(Math.abs(ACC[n].f-v)<0.05)set[n]=1;});});
+  return ACC_ORDER.filter(function(n){return set[n];});}
+function fmtK(v){return (Math.round(v*10)/10).toString().replace(/\.0$/,"")+"K";}
+function reachOf(p){var a=accsOf(p),tot=a.reduce(function(s,n){return s+ACC[n].f;},0);return tot?fmtK(tot):"";}
+function accRows(p){var box=el("span",{class:"reachbox"}),a=accsOf(p);
+  box.appendChild(el("span",{class:"rtop"},el("span",{class:"rn num",text:reachOf(p)}),el("span",{class:"rl",html:t("reach")+"<br>"+t("nAcc",{n:a.length})})));
+  a.forEach(function(n){var x=ACC[n];box.appendChild(el("span",{class:"acc"},el("i",{style:"background:"+x.c,text:x.ab}),el("span",{class:"an",title:x[lang],text:n}),el("span",{class:"af num",text:fmtK(x.f)}),el("span",{class:"abar"},el("i",{style:"width:"+Math.max(6,x.f/ACC_MAX*100).toFixed(1)+"%;background:"+x.c}))));});
+  return box;}
+function renderAccStrip(){var h=document.getElementById("accStrip");if(!h)return;h.innerHTML="";
+  ACC_ORDER.forEach(function(n){var x=ACC[n],top=n==="Boss Q";
+    var c=el("div",{class:"acccard"+(top?" top":""),"data-top":t("accTop")},el("span",{class:"av",style:"background:"+x.c,text:x.ab}),el("span",{class:"nm"},n,el("small",{text:x.h})),el("span",{class:"big"},el("b",{class:"num",text:fmtK(x.f)}),el("span",{text:t("followers")})),el("span",{class:"tg",text:lang==="en"?x.len:x.lms}),el("span",{class:"abar"},el("i",{style:"width:"+Math.max(6,x.f/ACC_MAX*100).toFixed(1)+"%;background:"+x.c})));
+    h.appendChild(c);});}
+var ICO={video:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F1220F" stroke-width="2.4" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+ star:'<svg width="14" height="14" viewBox="0 0 24 24" fill="#F1220F"><path d="M12 2l2.6 6.9L22 9.3l-5.8 4.6L18.2 21 12 17l-6.2 4 2-7.1L2 9.3l7.4-.4z"/></svg>',
+ cal:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F1220F" stroke-width="2.4"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>'};
+function itemIco(txt){return /bulan|month/i.test(txt)?ICO.cal:/extra/i.test(txt)?ICO.star:ICO.video;}
+function renderPkgs(){
+  renderAccStrip();
+  var host=$("#pkgs");host.innerHTML="";
+  $("#pkgH").textContent=cat?t("pkgHc",{c:cat}):t("pkgH");
+  if(!cat){host.appendChild(el("div",{class:"pkgempty",text:t("pkgPick")}));$("#pkgP").textContent=t("pkgP");return;}
+  catalog().filter(function(p){return catOf(p.set)===cat;}).forEach(function(p){
+    var a=el("span",{class:"art",html:pkgArt(p)});
+    a.appendChild(el("span",{class:"kind",text:p.pakej==="Subscription"?t("subWord"):t("pkgWord")}));
+    a.appendChild(el("span",{class:"letter",text:p.pakej==="Subscription"?"SUB":p.pakej}));
+    var ul=el("ul");(p.items||[]).forEach(function(it){var x=lang==="en"?(it.en||it.ms):it.ms;ul.appendChild(el("li",null,el("span",{class:"ic",html:itemIco(x)}),el("span",{text:x})));});
+    var btn=el("button",{type:"button",class:"pkg"+(p.best?" best":""),"aria-label":pkgName(p)+" "+rm(p.harga),onclick:function(){openSheet(p);}},
+      p.best?el("span",{class:"ribbon",text:"★ "+t("best")}):null,a,
+      el("span",{class:"body"},
+        el("span",{class:"pricerow"},el("span",{class:"price num",text:rm(p.harga)}),el("span",{class:"depnote",text:t("depOnly")})),
+        accRows(p),
+        el("span",{class:"dl",text:t("youGet")}),ul,
+        p.nota?el("span",{class:"note",text:lang==="en"?(p.notaEn||p.nota):p.nota}):null,
+        el("span",{class:"cta"},t("book")," →")));
+    host.appendChild(btn);
+  });
+}
+
+/* ---------- Helaian tempahan ---------- */
+function openSheet(p){
+  if(!pick||pick.set!==p.set||pick.pakej!==p.pakej){pick=p;}
+  sheetOpen=true;document.body.classList.add("lock");
+  renderSheetHead();setStep(1,true);$("#sheet").classList.add("on");
+  setTimeout(function(){$("#shClose").focus();},40);
+}
+function closeSheet(){sheetOpen=false;$("#sheet").classList.remove("on");document.body.classList.remove("lock");if(step==="done")reset();}
+function renderSheetHead(){
+  if(!pick)return;
+  $("#shBg").innerHTML=(CFG.photos||{})[catOf(pick.set)==="FnB"?"fnb":"service"]?catPic(catOf(pick.set)):pkgArt(pick);
+  $("#shCat").textContent="Paid Review · "+catOf(pick.set);
+  $("#shTitle").textContent=pkgName(pick);$("#shPrice").textContent=rm(pick.harga);
+  var inc=$("#shIncl");inc.innerHTML="";pkgLines(pick).forEach(function(l){inc.appendChild(el("span",{text:l}));});
+  if(pick.nota)inc.appendChild(el("span",{style:"font-style:italic;font-weight:600",text:lang==="en"?(pick.notaEn||pick.nota):pick.nota}));
+  var j=$("#fJenis"),cur=j.value;j.innerHTML="";JENIS[catOf(pick.set)][lang].forEach(function(x){j.appendChild(el("option",{text:x}));});
+  for(var i=0;i<j.options.length;i++)if(j.options[i].text===cur)j.selectedIndex=i;
+}
+
+function renderCal(){
+  if(!viewYM){var m=minDate();viewYM=[m.getFullYear(),m.getMonth()];}
+  var y=viewYM[0],mo=viewYM[1];
+  $("#calTitle").textContent=MON[lang][mo]+" "+y;
+  var c=$("#cal");c.innerHTML="";
+  DOW[lang].forEach(function(d){c.appendChild(el("div",{class:"dow",text:d}));});
+  var first=new Date(y,mo,1),days=new Date(y,mo+1,0).getDate();
+  for(var i=0;i<first.getDay();i++)c.appendChild(el("div",{class:"day blank"}));
+  var mn=minDate(),mx=maxDate();
+  for(var d=1;d<=days;d++){
+    var dt=new Date(y,mo,d),ds=iso(dt),closed=isClosedDay(dt),off=dt<mn||dt>mx||closed,fc=freeCount(ds),full=!off&&fc===0;
+    var dots=el("span",{class:"dots"});
+    if(!off&&!full){var tk=takenFor(ds);SLOTS.forEach(function(s){dots.appendChild(el("i",{class:tk.indexOf(s.k)>=0?"x":""}));});}
+    var b=el("button",{type:"button",class:"day"+(off?" off":"")+(full?" full":""),"aria-pressed":selDate===ds?"true":"false","aria-label":longDate(ds)+(closed?" – "+t("lgClosed"):(full?" – "+t("lgFull"):"")),"data-d":ds},el("span",{class:"num",text:d}),dots);
+    if(off||full)b.disabled=true;
+    else b.addEventListener("click",(function(x){return function(){setTimeout(function(){if(window.innerWidth<880&&!RSP){var sl=$("#slots");if(sl)sl.scrollIntoView({behavior:"smooth",block:"nearest"});}},60);selDate=x;if(selSlot&&takenFor(x).indexOf(selSlot)>=0)selSlot=null;renderCal();renderSlots();renderFoot();};})(ds));
+    c.appendChild(b);
+  }
+  $("#calPrev").disabled=(new Date(y,mo,1)<=new Date(mn.getFullYear(),mn.getMonth(),1));
+  $("#calNext").disabled=(new Date(y,mo+1,1)>mx);
+}
+function renderSlots(){
+  var h=$("#slots");h.innerHTML="";
+  $("#slotTitle").textContent=selDate?longDate(selDate):t("slotPick");
+  if(!selDate){h.appendChild(el("div",{class:"empty",text:t("slotFirst")}));return;}
+  var tk=takenFor(selDate);
+  SLOTS.forEach(function(s){
+    var isT=tk.indexOf(s.k)>=0;
+    var b=el("button",{type:"button",class:"slot","aria-pressed":selSlot===s.k?"true":"false"},el("span",null,el("b",{text:s[lang]}),el("br"),el("span",{text:s.t})),el("em",{text:isT?t("taken"):t("avail")}));
+    if(isT)b.disabled=true;else b.addEventListener("click",function(){selSlot=s.k;renderSlots();renderFoot();});
+    h.appendChild(b);
+  });
+}
+function renderBank(){
+  var b=CFG.bank||{},box=$("#bankBox");box.innerHTML="";
+  if(b.no){[["bank",b.name],["accName",b.accName],["accNo",b.no]].forEach(function(r){box.appendChild(el("dt",{text:t(r[0])}));box.appendChild(el("dd",{class:"num",text:r[1]||"-"}));});$("#copyAcc").classList.remove("hidden");}
+  else{box.appendChild(el("dd",{style:"grid-column:1/-1;font-weight:500;color:var(--muted)",text:t("pending")}));$("#copyAcc").classList.add("hidden");}
+  if(pick){var dep=Math.min(DEPOSIT,pick.harga);$("#bTotal").textContent=rm(pick.harga);$("#bDep").textContent=rm(dep);$("#bBal").textContent=rm(pick.harga-dep);}
+}
+function renderFoot(){
+  if(!pick)return;var dep=Math.min(DEPOSIT,pick.harga),so=slotObj(selSlot);
+  $("#ftTotal").textContent=rm(pick.harga);
+  $("#ftInfo").textContent=[selDate?longDate(selDate):"",so?so[lang]:"",t("depLine",{d:rm(dep),b:rm(pick.harga-dep)})].filter(Boolean).join(" · ");
+}
+function renderVids(){
+  var h=$("#vids");h.innerHTML="";var vids=(CFG.videos||[]),hasFull=false;$("#vidSec").classList.toggle("hidden",!vids.length);
+  vids.forEach(function(v,i){
+    var m=v.url.match(/tiktok\.com\/@([^/]+)\/video\/(\d+)/);
+    if(m){hasFull=true;h.appendChild(el("div",{class:"embed"},el("blockquote",{class:"tiktok-embed",cite:v.url,"data-video-id":m[2],style:"max-width:325px;min-width:280px;margin:0"},el("section"))));return;}
+    var hue=["#7E1209","#1E1A1B","#B5160A","#3A2A26","#F1220F","#5C0E07"][i%6];
+    var a=el("a",{class:"vid",href:v.url,target:"_blank",rel:"noopener",style:"background:"+hue});
+    a.innerHTML='<svg class="bg" viewBox="0 0 90 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C20 100 40 120 60 110 S80 100 90 108 V140 H0Z" fill="#fff" opacity=".08"/><circle cx="80" cy="12" r="30" fill="#fff" opacity=".06"/></svg><span class="play"><svg width="18" height="18" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="#F1220F"/></svg></span>';
+    a.appendChild(el("b",{text:(lang==="en"?(v.titleEn||v.title):v.title)||"TourismBP"}));a.appendChild(el("span",{text:t("vidWatch")}));h.appendChild(a);
+  });
+  if(hasFull&&!document.getElementById("ttjs")){var s=document.createElement("script");s.id="ttjs";s.async=true;s.src="https://www.tiktok.com/embed.js";document.body.appendChild(s);}
+}
+var FAQ={ms:[
+ ["Berapa yang perlu dibayar untuk menempah?","Deposit RM50 sahaja, atau bayaran penuh jika mahu. Bayar melalui pindahan bank ke Maybank 551463139879 (Persatuan Pelancongan Rekreasi Warisan). Deposit ditolak daripada harga pakej, dan baki dibayar pada hari penggambaran."],
+ ["Hari apa penggambaran dibuat?","Isnin hingga Jumaat sahaja. Tiada penggambaran pada hari Sabtu dan Ahad."],
+ ["Bila video akan disiarkan?","Video disiarkan dalam tempoh 7 hari bekerja selepas penggambaran, kecuali dipersetujui sebaliknya."],
+ ["Boleh saya semak video sebelum disiarkan?","Boleh. Anda boleh menyemak draf sekali sebelum disiarkan untuk membetulkan fakta seperti harga, lokasi dan waktu operasi."],
+ ["Bagaimana jika saya perlu tukar tarikh?","Penukaran tarikh dibenarkan sekali dengan notis sekurang-kurangnya 3 hari bekerja. Anda juga akan menerima pautan peringatan 2 hari sebelum penggambaran untuk mengesahkan atau menukar tarikh."],
+ ["Adakah Boss Q muncul dalam video?","Bagi pakej yang melibatkan akaun Boss Q, Boss Q tidak muncul dalam video kecuali dinyatakan dalam pakej. Video dipromosikan melalui akaun beliau."],
+ ["Apa yang perlu saya sediakan?","Sediakan makanan, produk atau perkhidmatan yang ingin ditonjolkan untuk tujuan penggambaran."]],
+ en:[
+ ["How much do I pay to book?","A RM50 deposit, or the full amount if you prefer. Pay by bank transfer to Maybank 551463139879 (Persatuan Pelancongan Rekreasi Warisan). The deposit is deducted from the package price, and the balance is paid on filming day."],
+ ["Which days is filming done?","Monday to Friday only. There is no filming on Saturday or Sunday."],
+ ["When will the video be published?","Videos are published within 7 working days after filming, unless otherwise agreed."],
+ ["Can I review the video before it is published?","Yes. You may review the draft once before publication to correct facts such as prices, location and opening hours."],
+ ["What if I need to change the date?","One change of date is permitted with at least 3 working days' notice. You will also receive a reminder link 2 days before filming to confirm or reschedule."],
+ ["Does Boss Q appear in the video?","For packages involving the Boss Q account, Boss Q does not appear in the video unless stated in the package. The video is promoted through his account."],
+ ["What do I need to prepare?","Prepare the food, products or services you want to highlight for filming."]]};
+function renderFaq(){var h=$("#faq");if(!h)return;h.innerHTML="";FAQ[lang].forEach(function(q){h.appendChild(el("details",null,el("summary",{text:q[0]}),el("p",{text:q[1]})));});}
+function waLink(msg){return "https://wa.me/"+(CFG.whatsapp||"60197900371")+"?text="+encodeURIComponent(msg);}
+function gcalLink(){if(!pick||!selDate)return "#";var so=slotObj(selSlot),hh={pagi:["0900","1200"],tghari:["1200","1500"],petang:["1500","1900"]}[selSlot]||["0900","1200"],d=selDate.replace(/-/g,"");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(t("gcTitle")+" ("+pkgName(pick)+")")+"&dates="+d+"T"+hh[0]+"00/"+d+"T"+hh[1]+"00&ctz=Asia/Kuala_Lumpur&details="+encodeURIComponent(($("#doneCode").textContent||"")+(so?" · "+so[lang]+" "+so.t:""))+"&location="+encodeURIComponent($("#fLokasi").value||"");}
+function renderTnc(){["#tncList","#tncList2"].forEach(function(id){var o=$(id);o.innerHTML="";TNC[lang].forEach(function(x){o.appendChild(el("li",{text:x}));});});}
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(function(n){n.textContent=t(n.getAttribute("data-i"));});
+  document.querySelectorAll("[data-ph]").forEach(function(n){n.placeholder=t(n.getAttribute("data-ph"));});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false");});
+  $("#shClose").setAttribute("aria-label",t("close"));
+  if(resit)$("#resitLabel").textContent=t("resitOk")+resit.name;
+  renderCats();renderPkgs();renderVids();renderTnc();renderFaq();
+  $("#heroWa").href=waLink(t("waAsk"));$("#fab").href=waLink(t("waAsk"));
+  if(pick){renderSheetHead();renderBank();renderCal();renderSlots();renderFoot();}
+  if(sheetOpen)setStep(step,true);
+  renderRsp();
+}
+
+/* ---------- Langkah ---------- */
+function infoErrors(){var tel=$("#fTel").value.replace(/\D/g,""),em=$("#fEmel").value.trim();
+  return {fBisnes:!$("#fBisnes").value.trim(),fNama:!$("#fNama").value.trim(),fTel:tel.length<9||tel.length>13,fEmel:!!em&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em),fLokasi:!$("#fLokasi").value.trim()};}
+function valid(s){if(s===1)return !!(selDate&&selSlot&&takenFor(selDate).indexOf(selSlot)<0);if(s===2){var e=infoErrors();return !Object.keys(e).some(function(k){return e[k];});}return true;}
+function showInfoErrors(){var e=infoErrors();for(var k in e){var n=document.querySelector('[data-e="'+k+'"]');if(n)n.classList.toggle("hidden",!e[k]);}var f=Object.keys(e).filter(function(k){return e[k];})[0];if(f)$("#"+f).focus();}
+function alertMsg(m){var a=$("#formAlert");if(!m){a.classList.add("hidden");return;}a.textContent=m;a.classList.remove("hidden");}
+function setStep(s,keepAlert){
+  step=s;if(!keepAlert)alertMsg("");$("#sheet").classList.toggle("later",s!==1);
+  document.querySelectorAll("[data-pane]").forEach(function(p){p.classList.toggle("hidden",p.getAttribute("data-pane")!==String(s));});
+  var done=s==="done";
+  document.querySelectorAll("#stepper button").forEach(function(b){var n=Number(b.getAttribute("data-step"));
+    if(n===s)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+    b.classList.toggle("done",done||n<s);var reach=true;for(var i=1;i<n;i++)if(!valid(i))reach=false;b.disabled=done||!reach;});
+  $("#stepper").classList.toggle("hidden",done);$("#shIncl").classList.toggle("hidden",done);
+  $("#sheetFoot").classList.toggle("hidden",done);
+  $("#backBtn").classList.toggle("hidden",s===1);
+  $("#nextBtn").textContent=s===3?(sending?t("sending"):t("submit")):t("next");$("#nextBtn").disabled=sending;
+  if(s===1){renderCal();renderSlots();}
+  if(s===3)renderBank();
+  renderFoot();$("#sheetBody").scrollTop=0;
+}
+function next(){
+  if(step===1&&!valid(1)){alertMsg(t("eSlot"));$("#sheetBody").scrollTop=0;return;}
+  if(step===2&&!valid(2)){showInfoErrors();return;}
+  if(step===3){submit();return;}
+  setStep(step+1);
+}
+function back(){if(step>1&&step!=="done")setStep(step-1);}
+
+function submit(){
+  if(!$("#fTnc").checked){$("#eTnc").classList.remove("hidden");return;}
+  $("#eTnc").classList.add("hidden");
+  if(sending)return;sending=true;setStep(3,true);
+  var payload={set:pick.set,pakej:pick.pakej,tarikh:selDate,slot:selSlot,bisnes:$("#fBisnes").value.trim(),jenis:$("#fJenis").value,nama:$("#fNama").value.trim(),telefon:$("#fTel").value.trim(),emel:$("#fEmel").value.trim(),lokasi:$("#fLokasi").value.trim(),sosial:$("#fSosial").value.trim(),nota:$("#fNota").value.trim(),bahasa:lang,resit:resit};
+  var done=function(r){sending=false;
+    if(!r||!r.ok){if(r&&r.taken){taken=r.takenMap||taken;selSlot=null;setStep(1,true);alertMsg(t("eTaken"));return;}setStep(3,true);alertMsg(t("eSend"));return;}
+    $("#doneCode").textContent=r.kod;$("#doneTxt").textContent=t("doneTxt",{n:payload.nama});
+    var so=slotObj(selSlot),dep=Math.min(DEPOSIT,pick.harga),rc=$("#doneRecap");rc.innerHTML="";
+    [["rcPkg",catOf(pick.set)+" · "+pkgName(pick)+" ("+rm(pick.harga)+")"],["rcDate",longDate(selDate)],["rcSlot",so?so[lang]+" · "+so.t:"-"],["rcBal",rm(pick.harga-dep)]].forEach(function(x){rc.appendChild(el("dt",{text:t(x[0])}));rc.appendChild(el("dd",{text:x[1]}));});
+    var nx=$("#doneNext");nx.innerHTML="";["nx1","nx2","nx3"].forEach(function(k,i){nx.appendChild(el("li",null,el("b",{text:String(i+1)}),el("span",{text:t(k)})));});
+    $("#gcalBtn").href=gcalLink();
+    var inv=$("#invBtn");if(r.invoiceUrl){inv.href=r.invoiceUrl;inv.classList.remove("hidden");}else inv.classList.add("hidden");
+    $("#waBtn").href="https://wa.me/"+(CFG.whatsapp||"60197900371")+"?text="+encodeURIComponent(t("waGreet",{k:r.kod}));
+    if(r.takenMap)taken=r.takenMap;
+    setStep("done");
+  };
+  callApi("submitBooking",payload,done);
+}
+function reset(){pick=null;selDate=null;selSlot=null;resit=null;$("#infoForm").reset();$("#fTnc").checked=false;$("#resitLabel").textContent=t("resitL");step=1;}
+
+/* ---------- Events ---------- */
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){lang=b.getAttribute("data-lang");try{localStorage.setItem("tbp_lang",lang);}catch(e){}applyLang();});});
+document.querySelectorAll(".cat").forEach(function(b){b.addEventListener("click",function(){cat=b.getAttribute("data-cat");renderCats();renderPkgs();var s=$("#pkgSec");window.scrollTo({top:s.getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"});});});
+document.querySelectorAll("#stepper button").forEach(function(b){b.addEventListener("click",function(){if(!b.disabled)setStep(Number(b.getAttribute("data-step")));});});
+$("#heroGo").addEventListener("click",function(e){e.preventDefault();var c=$("#cats");window.scrollTo({top:c.getBoundingClientRect().top+window.scrollY-12,behavior:"smooth"});});
+$("#nextBtn").addEventListener("click",next);$("#backBtn").addEventListener("click",back);
+$("#shClose").addEventListener("click",closeSheet);
+$("#sheet").addEventListener("click",function(e){if(e.target.id==="sheet")closeSheet();});
+$("#calPrev").addEventListener("click",function(){viewYM=[viewYM[0],viewYM[1]-1];if(viewYM[1]<0)viewYM=[viewYM[0]-1,11];renderCal();});
+$("#calNext").addEventListener("click",function(){viewYM=[viewYM[0],viewYM[1]+1];if(viewYM[1]>11)viewYM=[viewYM[0]+1,0];renderCal();});
+["fBisnes","fNama","fTel","fEmel","fLokasi"].forEach(function(id){$("#"+id).addEventListener("input",function(){var n=document.querySelector('[data-e="'+id+'"]');if(n&&!n.classList.contains("hidden"))showInfoErrors();});});
+$("#fResit").addEventListener("change",function(e){var f=e.target.files[0];$("#eResit").classList.add("hidden");if(!f){resit=null;return;}
+  if(f.size>5*1024*1024){resit=null;e.target.value="";var er=$("#eResit");er.textContent=t("eResit");er.classList.remove("hidden");return;}
+  var rd=new FileReader();rd.onload=function(){resit={name:f.name,mime:f.type||"application/octet-stream",data:String(rd.result).split(",")[1]};$("#resitLabel").textContent=t("resitOk")+f.name;};rd.readAsDataURL(f);});
+$("#copyAcc").addEventListener("click",function(){var no=(CFG.bank||{}).no||"";navigator.clipboard.writeText(no).then(function(){toast(t("copied"));},function(){toast(t("copyFail"));});});
+$("#openTnc").addEventListener("click",function(){$("#tncOv").classList.add("on");});
+$("#tncClose").addEventListener("click",function(){$("#tncOv").classList.remove("on");$("#fTnc").checked=true;$("#eTnc").classList.add("hidden");});
+$("#tncOv").addEventListener("click",function(e){if(e.target.id==="tncOv")$("#tncOv").classList.remove("on");});
+$("#fTnc").addEventListener("change",function(){if(this.checked)$("#eTnc").classList.add("hidden");});
+$("#againBtn").addEventListener("click",function(){closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if($("#tncOv").classList.contains("on"))$("#tncOv").classList.remove("on");else if(sheetOpen)closeSheet();});
+
+/* ---------- Maklum balas peringatan H-2 ---------- */
+var RSP=BOOT.respond||null,rspSending=false;
+function renderRsp(){if(!RSP)return;var tk=RSP.a==="tukar";
+  $("#rspH").textContent=t(tk?"rspTukarH":"rspSahH");$("#rspP").textContent=t(tk?"rspTukarP":"rspSahP");$("#rspKod").textContent=t("rspKod",{k:RSP.kod});
+  $("#rspBtn").textContent=rspSending?t("sending"):t(tk?"rspTukarBtn":"rspSahBtn");$("#rspNotaF").classList.toggle("hidden",!tk);
+  $("#rspWa").href="https://wa.me/"+(CFG.whatsapp||"60197900371")+"?text="+encodeURIComponent(t("rspWaMsg",{k:RSP.kod}));
+  if(tk){renderCal();renderSlots();}}
+if(RSP){document.body.classList.add("rspmode");$("#rsp").classList.remove("hidden");if(RSP.a==="tukar")$("#rspCalHost").appendChild(document.querySelector(".calwrap"));
+  $("#rspBtn").addEventListener("click",function(){
+    var tk=RSP.a==="tukar",al=$("#rspAlert");al.classList.add("hidden");
+    if(tk&&!(selDate&&selSlot&&takenFor(selDate).indexOf(selSlot)<0)){al.textContent=t("eSlot");al.classList.remove("hidden");return;}
+    if(rspSending)return;rspSending=true;$("#rspBtn").disabled=true;renderRsp();
+    var done=function(r){rspSending=false;$("#rspBtn").disabled=false;
+      if(r&&r.ok){$("#rspForm").classList.add("hidden");$("#rspDone").classList.remove("hidden");$("#rspDoneH").textContent=t(tk?"rspOkTukarH":"rspOkSahH");$("#rspDoneP").textContent=t(tk?"rspOkTukarP":"rspOkSahP");return;}
+      if(r&&r.taken){taken=r.takenMap||taken;selSlot=null;al.textContent=t("eTaken");}else al.textContent=t("eSend");
+      al.classList.remove("hidden");renderRsp();};
+    callApi("submitResponse",{kod:RSP.kod,tok:RSP.tok,aksi:RSP.a,tarikh:selDate,slot:selSlot,nota:$("#rspNota").value.trim()},done);
+  });}
+
+applyLang();
+})();
+</script>
+</body>
+</html>

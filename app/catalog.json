@@ -1,0 +1,174 @@
+[
+ {
+  "set": "Set 1",
+  "kategori": "FnB",
+  "pakej": "A",
+  "harga": 199,
+  "platform": [
+   "Tourism BP"
+  ],
+  "followers": "22.4K",
+  "items": [
+   {
+    "ms": "1x Video Promosi",
+    "en": "1x Promotional video"
+   }
+  ]
+ },
+ {
+  "set": "Set 1",
+  "kategori": "FnB",
+  "pakej": "B",
+  "harga": 380,
+  "best": true,
+  "platform": [
+   "Tourism BP",
+   "Yok Mangan"
+  ],
+  "followers": "22.4K + 26.6K",
+  "items": [
+   {
+    "ms": "2x Video Promosi",
+    "en": "2x Promotional videos"
+   },
+   {
+    "ms": "2x Free Extra Content",
+    "en": "2x Free extra content"
+   }
+  ]
+ },
+ {
+  "set": "Set 1",
+  "kategori": "FnB",
+  "pakej": "C",
+  "harga": 480,
+  "platform": [
+   "Tourism BP",
+   "Boss Q"
+  ],
+  "followers": "22.4K + 131.9K",
+  "items": [
+   {
+    "ms": "2x Video Promosi",
+    "en": "2x Promotional videos"
+   }
+  ],
+  "nota": "*Tanpa penglibatan Boss Q dalam video",
+  "notaEn": "*Boss Q does not appear in the video"
+ },
+ {
+  "set": "Set 1",
+  "kategori": "FnB",
+  "pakej": "D",
+  "harga": 1500,
+  "platform": [
+   "Tourism BP",
+   "Yok Mangan",
+   "Boss Q"
+  ],
+  "followers": "22.4K + 26.6K + 131.9K",
+  "items": [
+   {
+    "ms": "3x Video Promosi",
+    "en": "3x Promotional videos"
+   },
+   {
+    "ms": "2x Free Extra Content",
+    "en": "2x Free extra content"
+   }
+  ]
+ },
+ {
+  "set": "Set 1",
+  "kategori": "FnB",
+  "pakej": "Subscription",
+  "harga": 750,
+  "platform": [
+   "Tourism BP"
+  ],
+  "followers": "22.4K",
+  "items": [
+   {
+    "ms": "5x Video Selama 6 Bulan",
+    "en": "5x Videos over 6 months"
+   }
+  ],
+  "nota": "*1 bulan hanya satu video",
+  "notaEn": "*One video per month"
+ },
+ {
+  "set": "Set 2",
+  "kategori": "Service",
+  "pakej": "A",
+  "harga": 199,
+  "platform": [
+   "Tourism BP"
+  ],
+  "followers": "22.4K",
+  "items": [
+   {
+    "ms": "1x Video Promosi",
+    "en": "1x Promotional video"
+   }
+  ]
+ },
+ {
+  "set": "Set 2",
+  "kategori": "Service",
+  "pakej": "B",
+  "harga": 480,
+  "best": true,
+  "platform": [
+   "Tourism BP",
+   "Boss Q"
+  ],
+  "followers": "22.4K + 131.9K",
+  "items": [
+   {
+    "ms": "2x Video Promosi",
+    "en": "2x Promotional videos"
+   }
+  ],
+  "nota": "*Tanpa penglibatan Boss Q dalam video",
+  "notaEn": "*Boss Q does not appear in the video"
+ },
+ {
+  "set": "Set 2",
+  "kategori": "Service",
+  "pakej": "C",
+  "harga": 1300,
+  "platform": [
+   "Tourism BP",
+   "Boss Q"
+  ],
+  "followers": "22.4K + 26.6K + 131.9K",
+  "items": [
+   {
+    "ms": "2x Video Promosi",
+    "en": "2x Promotional videos"
+   },
+   {
+    "ms": "2x Free Extra Content",
+    "en": "2x Free extra content"
+   }
+  ]
+ },
+ {
+  "set": "Set 2",
+  "kategori": "Service",
+  "pakej": "Subscription",
+  "harga": 750,
+  "platform": [
+   "Tourism BP"
+  ],
+  "followers": "22.4K",
+  "items": [
+   {
+    "ms": "5x Video Selama 6 Bulan",
+    "en": "5x Videos over 6 months"
+   }
+  ],
+  "nota": "*1 bulan hanya satu video",
+  "notaEn": "*One video per month"
+ }
+]
