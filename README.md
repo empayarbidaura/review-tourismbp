@@ -1,11 +1,20 @@
 # review.tourismbp.com
 
-Halaman tempahan Paid Review Tourism Batu Pahat.
+Sistem tempahan Paid Review Tourism Batu Pahat: halaman pelanggan + Sistem Admin, dalam satu aplikasi PHP.
 
-- `index.html` — halaman di review.tourismbp.com. Ia memaparkan web app Google Apps Script (Code.gs) secara penuh skrin dan meneruskan pautan peringatan H-2 (`?kod=…&t=…&a=…`).
-- `.htaccess` — paksa HTTPS dan header keselamatan (Plesk/Apache).
+- **Keperluan:** PHP 7.4 atau lebih baharu dengan PDO SQLite (ada pada hampir semua hosting). Tiada pangkalan data MySQL, tiada pakej luar.
+- **Halaman pelanggan:** `/` · **Admin:** `/admin` (log masuk ID + kata laluan).
+- **Data:** satu fail SQLite + folder resit, disimpan di luar folder web (`../tbp-data/`) jika boleh, atau `./data/` (disekat oleh .htaccess). Folder data **tidak** masuk GitHub.
 
-## Aliran deploy
-GitHub (repo ini) → Plesk Git (Exabytes) tarik secara automatik → `httpdocs` subdomain review.tourismbp.com.
+## Pindah ke server lain
+1. Salin semua fail repo ini ke folder web baharu (atau sambung Git).
+2. Salin folder data (`tbp-data/`) ke sebelah folder web baharu, **atau** dalam Admin → ⚙ Akaun → Muat turun backup, kemudian di server baharu → Pulihkan dari backup.
+3. Siap. Tiada tetapan lain.
 
-Kod Apps Script (Code.gs) tidak disimpan dalam repo public ini; salinannya ada dalam folder Drive "TourismBP Sistem Booking". Kemas kini Code.gs: tampal dalam projek Apps Script (akaun mtsqairy@gmail.com) → Deploy → Manage deployments → New version. Pautan web app kekal sama, jadi `index.html` tak perlu diubah.
+## Persediaan kali pertama
+Buka `/admin`. Masukkan kod dalam fail `kod-persediaan.txt` (dalam folder data), pilih ID pengguna dan kata laluan.
+
+## Struktur
+- `index.php` halaman tempahan · `api.php` hantar tempahan / maklum balas H-2 · `invois.php` invois
+- `admin/` log masuk, API admin, resit
+- `app/` kod dalaman (lib.php, templat halaman) — disekat dari web
