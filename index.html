@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tempahan Paid Review · Tourism Batu Pahat</title>
+<meta name="description" content="Tempah pakej Paid Review Tourism Batu Pahat. Pilih pakej, tarikh dan slot, kemudian bayar deposit RM50.">
+<meta property="og:title" content="Tempahan Paid Review · Tourism Batu Pahat">
+<meta property="og:description" content="Persatuan pelancongan rasmi daerah Batu Pahat. Tempah review untuk bisnes anda.">
+<link rel="icon" type="image/png" href="/favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #F3EFEA; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  .loading { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+             font: 15px/1.4 system-ui, sans-serif; color: #1E1A1B; }
+</style>
+</head>
+<body>
+<div class="loading" id="loading">Memuatkan halaman tempahan…</div>
+<iframe id="app" title="Tempahan Paid Review Tourism Batu Pahat"
+        allow="clipboard-write"
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<noscript>Sila aktifkan JavaScript, atau buka terus:
+  <a href="https://script.google.com/macros/s/AKfycbxSbtUPie1eFmtj9YJjD_xpRyoRKjYdxw7HoTNm67ka5IkfCM4CG8c2GoqKRJirkw/exec">halaman tempahan</a>.</noscript>
+<script>
+  // Halaman tempahan sebenar berjalan di Google Apps Script (Code.gs).
+  // Parameter ?kod=…&t=…&a=… (pautan peringatan H-2) diteruskan kepada skrip.
+  var APP = "https://script.google.com/macros/s/AKfycbxSbtUPie1eFmtj9YJjD_xpRyoRKjYdxw7HoTNm67ka5IkfCM4CG8c2GoqKRJirkw/exec";
+  var allowed = ["kod", "t", "a", "lang"], src = new URL(APP), q = new URLSearchParams(location.search);
+  allowed.forEach(function (k) { if (q.has(k)) src.searchParams.set(k, q.get(k)); });
+  var f = document.getElementById("app");
+  f.addEventListener("load", function () { document.getElementById("loading").style.display = "none"; });
+  f.src = src.toString();
+</script>
+</body>
+</html>
