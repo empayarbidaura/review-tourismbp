@@ -5,6 +5,9 @@ RewriteEngine On
 RewriteCond %{HTTPS} !=on
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+# Pintu masuk admin: review.tourismbp.com/admin -> Sistem Admin TourismBP (hanya pemilik akaun Claude boleh buka)
+RewriteRule ^admin/?$ https://claude.ai/artifact/KMg53yrt58rxzeA2nPLe6L [L,R=302]
+
 # Sekat akses ke fail dalaman repo
 RedirectMatch 404 /\.git
 RedirectMatch 404 \.gs$
