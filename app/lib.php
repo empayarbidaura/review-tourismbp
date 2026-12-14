@@ -6,7 +6,7 @@
  */
 declare(strict_types=1);
 
-const TBP_VERSION = '4.0';
+const TBP_VERSION = '4.1';
 const TBP_TZ = 'Asia/Kuala_Lumpur';
 const SLOT_MS = ['pagi' => 'Pagi (9:00 am – 12:00 pm)', 'tghari' => 'Tengah hari (12:00 pm – 3:00 pm)', 'petang' => 'Petang (3:00 pm – 7:00 pm)'];
 const SLOT_EN = ['pagi' => 'Morning (9:00 am – 12:00 pm)', 'tghari' => 'Midday (12:00 pm – 3:00 pm)', 'petang' => 'Afternoon (3:00 pm – 7:00 pm)'];

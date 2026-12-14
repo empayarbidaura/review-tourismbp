@@ -430,6 +430,7 @@ details.msg summary{cursor:pointer;font-size:12px;font-weight:800;color:var(--mu
       <a href="#kalendar" data-view="kalendar" data-i="tCal">Kalendar</a>
       <a href="#laporan" data-view="laporan" data-i="tRep">Laporan</a>
       <a href="#pakej" data-view="pakej" data-i="tPkg">Pakej</a>
+      <a href="#direktori" data-view="direktori">Direktori</a>
     </nav>
   </div>
 </header>
@@ -775,7 +776,7 @@ function isProcessed(kod){for(var i=0;i<diproses.length;i++)if(diproses[i].kod==
 function newRequests(){return requests.filter(function(r){return r.jenisRekod!=="maklumbalas"&&!isProcessed(r.kod)&&r.status!=="Batal";});}
 
 /* ---------- Routing ---------- */
-var VIEWS=["utama","permohonan","kalendar","laporan","pakej"];
+var VIEWS=["utama","permohonan","kalendar","laporan","pakej","direktori"];
 function route(){var h=(location.hash||"").replace("#","");if(h==="booking"){location.hash="#utama";return;}var v=VIEWS.indexOf(h)>=0?h:"utama";
   document.querySelectorAll("section.view").forEach(function(s){s.classList.toggle("on",s.id==="v-"+v);});
   document.querySelectorAll("nav.tabs a").forEach(function(a){if(a.getAttribute("data-view")===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
