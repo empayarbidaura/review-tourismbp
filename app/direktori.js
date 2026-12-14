@@ -63,7 +63,7 @@
     var n = norm(it.nama).split(" ").filter(function (w) { return w.length > 2 && ["restoran", "kafe", "cafe", "the", "batu", "pahat", "hotel", "homestay", "kedai", "dan"].indexOf(w) < 0; });
     if (!n.length) return [];
     var key = n.slice(0, 2).join(" ");
-    return bookings.filter(function (b) { var l = norm(b.lokasi); return l && (l.indexOf(key) >= 0 || (n.length === 1 && l.split(" ").indexOf(n[0]) >= 0)); });
+    return bookings.filter(function (b) { var l = norm(b.lokasi); if (!l) return false; return n.length > 1 ? l.indexOf(key) >= 0 : (l === n[0] || l.indexOf(n[0] + " ") === 0); });
   }
 
   function statusOf(it) { return ST[it.status] ? it.status : "baru"; }
