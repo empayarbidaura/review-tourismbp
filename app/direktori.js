@@ -21,7 +21,7 @@
 
   var db = null, items = [], bookings = [], team = [], cfg = {}, loaded = false;
   var f = { q: "", kat: "", kaw: "", st: "", tel: false, awam: true, susul: false };
-  var editing = null, shown = 60;
+  var editing = null, shown = 60, openG = {}, openR = {};
 
   function $(s, r) { return (r || document).querySelector(s); }
   function h(tag, attrs, kids) {
@@ -154,7 +154,29 @@
     acts.appendChild(sel);
     acts.appendChild(h("button", { class: "btn small", type: "button", onclick: function () { openForm(it); } }, ["Ubah"]));
 
-    return h("article", { class: "dcard" + (statusOf(it) === "tolak" || statusOf(it) === "tiada" ? " dim" : "") }, [top, pills, info, acts]);
+    return h("div", { class: "dbody" }, [pills, info, acts]);
+  }
+
+  /* Satu baris senarai: ringkasan + butiran yang boleh dibuka (dropdown) */
+  function row(it) {
+    var st = ST[statusOf(it)], ns = nums(it.telefon), hits = clientHits(it);
+    var sub = [it.subkategori && it.subkategori !== it.kategori ? it.subkategori : "", it.kawasan].filter(Boolean).join(" · ");
+    var flags = [];
+    if (dueSusul(it)) flags.push(h("span", { class: "pill new", text: "Susulan" }));
+    if (hits.length) flags.push(h("span", { class: "pill ok", text: "Klien" }));
+    var sum = h("summary", { class: "dsum" }, [
+      h("span", { class: "dn" }, [h("b", { text: it.nama }), h("span", { class: "dsub", text: sub })]),
+      h("span", { class: "dt num", text: ns.length ? ns[0].raw : (isAwam(it) ? "Lokasi awam" : "—") }),
+      h("span", { class: "ds" }, flags.concat([h("span", { class: "pill " + st.c, text: st.t })])),
+      h("span", { class: "dchev", "aria-hidden": "true", text: "▾" })
+    ]);
+    var d = h("details", { class: "drow" + (statusOf(it) === "tolak" || statusOf(it) === "tiada" ? " dim" : "") }, [sum]);
+    if (openR[it.id]) { d.open = true; d.appendChild(card(it)); }
+    d.addEventListener("toggle", function () {
+      openR[it.id] = d.open;
+      if (d.open && !d.querySelector(".dbody")) d.appendChild(card(it));
+    });
+    return d;
   }
 
   function render() {
@@ -170,10 +192,23 @@
     renderStats();
     var list = filtered(), box = $("#dList"); box.innerHTML = "";
     $("#dCount").textContent = list.length + " daripada " + items.length + " rekod";
-    list.slice(0, shown).forEach(function (it) { box.appendChild(card(it)); });
     if (!list.length) box.appendChild(h("p", { class: "empty", text: "Tiada rekod sepadan dengan tapisan." }));
-    var more = $("#dMore"); more.classList.toggle("hidden", list.length <= shown);
-    more.textContent = "Tunjuk lagi (" + (list.length - shown) + ")";
+    var narrowed = !!(f.q || f.kat || f.kaw || f.st || f.susul);
+    sekList().forEach(function (k) {
+      var rows = list.filter(function (it) { return it.kategori === k; });
+      if (!rows.length) return;
+      var belum = rows.filter(function (it) { return statusOf(it) === "baru" && !isAwam(it); }).length;
+      var g = h("details", { class: "dgrp" }, [h("summary", { class: "dgsum" }, [
+        h("b", { text: k }), h("span", { class: "dgc", text: rows.length + " rekod" + (belum ? " · " + belum + " belum dihubungi" : "") }), h("span", { class: "dchev", "aria-hidden": "true", text: "▾" })])]);
+      var head = h("div", { class: "dhead", "aria-hidden": "true" }, [h("span", { text: "Nama" }), h("span", { text: "Telefon" }), h("span", { text: "Status" }), h("span")]);
+      var wrap = h("div", { class: "drows" }, [head]);
+      g.appendChild(wrap);
+      var fill = function () { if (wrap.childNodes.length > 1) return; rows.forEach(function (it) { wrap.appendChild(row(it)); }); };
+      if (openG[k] != null ? openG[k] : narrowed) { g.open = true; fill(); }
+      g.addEventListener("toggle", function () { openG[k] = g.open; if (g.open) fill(); });
+      box.appendChild(g);
+    });
+    $("#dMore").classList.add("hidden");
   }
 
   /* ---------- Tindakan ---------- */
@@ -274,14 +309,22 @@
       ".dtile{text-align:left;cursor:pointer;font:inherit;color:inherit}.dtile:hover{border-color:var(--ink)}" +
       ".dbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}.dbar input[type=search]{flex:1 1 220px;border:1.5px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--paper)}" +
       ".dbar label.tg{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600}.dcount{font-size:12.5px;color:var(--muted);margin:0 0 8px}" +
-      ".dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}" +
-      ".dcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.dcard.dim{opacity:.62}" +
+      ".dlist{display:flex;flex-direction:column;gap:10px}" +
+      ".dgrp{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden}" +
+      ".dgsum{display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;list-style:none}.dgsum::-webkit-details-marker,.dsum::-webkit-details-marker{display:none}" +
+      ".dgsum b{font-size:15.5px}.dgc{font-size:12.5px;color:var(--muted);font-weight:600}.dgsum .dchev{margin-left:auto}" +
+      ".dchev{transition:transform .15s;color:var(--muted);font-size:14px}details[open]>summary .dchev{transform:rotate(180deg)}" +
+      ".dhead,.dsum{display:grid;grid-template-columns:minmax(0,1fr) 150px 230px 18px;gap:10px;align-items:center;padding:9px 16px}" +
+      ".dhead{font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;background:var(--cream);border-top:1px solid var(--line)}" +
+      ".drow{border-top:1px solid var(--line)}.drow.dim .dsum{opacity:.6}.dsum{cursor:pointer;list-style:none}.dsum:hover{background:#FBF8F4}.drow[open]>.dsum{background:var(--cream)}" +
+      ".dn b{display:block;font-size:14px;line-height:1.3}.dt{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ds{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}" +
+      ".dbody{padding:4px 16px 14px;display:flex;flex-direction:column;gap:6px;background:var(--cream)}.dbody .pills:empty{display:none}" +
       ".dtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.dname b{display:block;font-size:15px;line-height:1.3}.dsub{font-size:12px;color:var(--muted);font-weight:600}" +
       ".dcard .pills{margin-top:0}.dinfo{font-size:13px;color:#3d3534}.dnote{color:var(--muted);font-size:12.5px}.dcat{font-size:12.5px;margin-top:3px}" +
       ".dacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:auto;padding-top:4px}.dacts .sp{flex:1}.dacts .rsel{font-size:12.5px;padding:6px 8px}.dsos{font-size:12px;color:var(--muted)}" +
       ".dgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}#dLog{margin:4px 0 0;padding-left:18px;font-size:12.5px;color:var(--muted);max-height:120px;overflow:auto}" +
       ".dchips{margin:-4px 0 12px}.dchips .chip .n{opacity:.6;font-weight:600;margin-left:5px}.dtip{font-size:12.5px;color:var(--muted);margin:6px 0 0}.dgrid .full{grid-column:1/-1}" +
-      "@media(max-width:760px){nav.tabs a{padding:10px 2px;font-size:11.5px;letter-spacing:-.1px}.dlist{grid-template-columns:1fr}.dgrid{grid-template-columns:1fr}.dbar select{flex:1 1 45%}}"
+      "@media(max-width:760px){nav.tabs a{padding:10px 2px;font-size:11.5px;letter-spacing:-.1px}.dhead{display:none}.dsum{grid-template-columns:minmax(0,1fr) 18px;gap:4px 8px;padding:10px 14px}.dsum .dn{grid-column:1}.dsum .dt{grid-column:1;grid-row:2;font-size:12.5px;color:var(--muted)}.dsum .ds{grid-column:1;grid-row:3;justify-content:flex-start}.dsum .dchev{grid-column:2;grid-row:1}.dgsum{padding:12px 14px;flex-wrap:wrap}.dbody{padding:4px 14px 14px}.dgrid{grid-template-columns:1fr}.dbar select{flex:1 1 45%}}"
     });
     document.head.appendChild(css);
 
@@ -303,7 +346,7 @@
       '<button class="btn small ghost" type="button" id="dTpl">Templat WhatsApp</button>' +
       '<button class="btn small ghost" type="button" id="dCsv">Muat turun CSV</button>' +
       '<button class="btn small ghost" type="button" id="dSeed2">Kemas kini senarai awal</button></div>' +
-      '<p class="dtip">Direktori disusun ikut 10 sektor AJK TourismBP. Tekan WhatsApp untuk hantar mesej berdasarkan templat. Rekod akan ditanda "Sudah dihubungi" dan susulan ditetapkan 3 hari kemudian. Tempat yang sudah pernah ditempah ditanda hijau.</p></div>' +
+      '<p class="dtip">Direktori disusun ikut 10 sektor AJK TourismBP. Tekan WhatsApp untuk hantar mesej berdasarkan templat. Rekod akan ditanda "Sudah dihubungi" dan susulan ditetapkan 3 hari kemudian. Tekan nama sektor untuk buka senarai, tekan baris untuk butiran. Tempat yang sudah pernah ditempah ditanda \"Klien\".</p></div>' +
       '<p class="dcount" id="dCount"></p><div class="dlist" id="dList"></div>' +
       '<p style="text-align:center;margin:14px 0 70px"><button class="btn hidden" type="button" id="dMore"></button></p></div>';
     var main = document.querySelector("main"); main.appendChild(sec);
