@@ -44,6 +44,8 @@ if (logged_in()) {
   $vars = '<script>window.TBP_CSRF=' . json_encode($_SESSION['csrf']) . ';window.TBP_USER=' . json_encode($_SESSION['user'] ?? '') . ';</script>';
   $html = str_replace('<head>', "<head>\n<link rel=\"icon\" type=\"image/png\" href=\"/favicon.png\">", $html);
   $pos = strpos($html, '<script>');
+  $dir = (string)@file_get_contents(dirname(__DIR__) . '/app/direktori.js');
+  $html = str_replace('</body>', "<script>\n" . $dir . "\n</script>\n</body>", $html);
   echo substr($html, 0, $pos) . $vars . "<script>\n" . $shim . "\n</script>\n" . substr($html, $pos);
   exit;
 }

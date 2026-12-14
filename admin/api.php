@@ -85,4 +85,32 @@ if ($a === 'password') {
   json_out(['ok' => true]);
 }
 
+/* Direktori: muatkan senarai awal (app/direktori.json). Rekod sedia ada tidak diubah. */
+if ($a === 'direktori_seed') {
+  $list = json_decode((string)@file_get_contents(dirname(__DIR__) . '/app/direktori.json'), true);
+  if (!is_array($list)) json_out(['ok' => false, 'error' => 'seed'], 500);
+  $pdo = db(); $pdo->exec('BEGIN IMMEDIATE'); $n = 0; $u = 0; $now = gmdate('c');
+  try {
+    foreach ($list as $r) {
+      if (!is_array($r) || empty($r['id']) || empty($r['nama'])) continue;
+      $path = 'direktori/' . preg_replace('/[^a-z0-9\-]/', '', (string)$r['id']);
+      if (!valid_path($path)) continue;
+      $cur = doc_get($path);
+      if ($cur !== null) {
+        /* Rekod sedia ada: hanya kemas kini sektor (10 sektor AJK) jika masih guna kategori lama */
+        if (!empty($r['kategori']) && ($cur['kategori'] ?? '') !== $r['kategori'] && empty($cur['subkategori'])) {
+          doc_set($path, array_merge($cur, ['kategori' => $r['kategori'], 'subkategori' => $r['subkategori'] ?? ($cur['kategori'] ?? '')]));
+          $u++;
+        }
+        continue;
+      }
+      unset($r['id']);
+      doc_set($path, $r + ['status' => 'baru', 'log' => [], 'createdAt' => $now, 'updatedAt' => $now]);
+      $n++;
+    }
+    $pdo->exec('COMMIT');
+  } catch (Throwable $e) { $pdo->exec('ROLLBACK'); json_out(['ok' => false, 'error' => 'seed'], 500); }
+  json_out(['ok' => true, 'added' => $n, 'updated' => $u, 'total' => count($list)]);
+}
+
 json_out(['ok' => false, 'error' => 'unknown'], 404);
